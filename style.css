@@ -55,7 +55,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .idle{cursor:none}
 /* 화면 가득 */
 .full .fade{display:none}
-.full .ui{grid-template-rows:1fr;grid-template-columns:1fr}
+.full .ui{grid-template-rows:1fr;grid-template-columns:1fr;padding:0}
+.full .card{padding:0;border-radius:0}
 .full .dtime{font-size:min(31vw,70vh);letter-spacing:0}
 .full .dial{width:min(80vw,70vh);height:auto}
 .full .ring{width:min(70vw,60vh);height:auto}

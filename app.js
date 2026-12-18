@@ -49,6 +49,7 @@ function setFace(face) {
   state.focus = false;
   store.set('face', face);
   showView();
+  fitDigits();
 }
 
 // ---- 테마 ----
@@ -92,10 +93,23 @@ function wake() {
 }
 
 // ---- 화면 가득: PC는 Enter, 폰은 가운데 두 번 톡톡 ----
+// 화면 가득일 때 디지털 숫자를 지금 화면 크기에 꼭 맞게 키움(폰 종류·방향마다 크기가 달라 직접 잼)
+function fitDigits() {
+  const el = $('hm');
+  el.style.fontSize = '';
+  if (!document.body.classList.contains('full')) return;
+  el.style.fontSize = '100px';
+  const r = el.getBoundingClientRect();
+  if (!r.width) return;
+  const scale = Math.min(innerWidth * 0.94 / r.width, innerHeight * 0.94 / r.height);
+  el.style.fontSize = `${Math.floor(100 * scale)}px`;
+}
+
 function toggleFull() {
   const on = !document.body.classList.contains('full');
   document.body.classList.toggle('full', on);
-  // 폰은 전체 화면 기능을 쓰지 않음: 쓰면 안드로이드가 '뒤로 두 번' 안내글을 띄움(12-18 사용자). 앱 화면 안에서만 가득 채움
+  fitDigits();
+  // 폰 전체 화면은 첫 터치 때 따로 켬(bind 참고), 여기서는 화면 안에서만 가득 채움
   if (isTouch) return;
   if (on && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
   else if (!on && document.fullscreenElement) document.exitFullscreen();
@@ -205,6 +219,7 @@ function bind() {
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) document.body.classList.remove('full'); });
   document.addEventListener('visibilitychange', keepAwake);
   landMQ.addEventListener('change', applyOrient);
+  addEventListener('resize', fitDigits);
 }
 
 drawTicks();
