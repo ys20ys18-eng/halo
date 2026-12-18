@@ -1,37 +1,58 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Halo 폰 시험</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#7fc2ad">
-<style>body{font-family:system-ui,sans-serif;margin:0;padding:16px;background:#eef4f2;color:#2f4a44}h1{font-size:20px}h2{font-size:15px;margin:18px 0 6px}
-a,button{display:block;width:100%;margin:6px 0;padding:12px;border-radius:12px;border:1px solid #9fd8c5;background:#fff;color:#2f4a44;font-size:15px;text-align:left;text-decoration:none}
-#log{white-space:pre-wrap;background:#fff;border-radius:12px;padding:10px;font-size:13px;min-height:60px}</style></head><body>
-<h1>Halo 폰 시험 v1</h1>
-<p>각 버튼을 누르고 무엇이 열렸는지 적어 주세요(예: "M1 앱 열림, M2 아무 일 없음").</p>
-<h2>멜론</h2>
-<a id="M1" href="intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.iloen.melon;S.browser_fallback_url=https%3A%2F%2Fm.app.melon.com%2F;end">M1 멜론 (앱 시작 화면 요청, 실패 시 멜론 웹)</a>
-<a id="M2" href="intent://#Intent;package=com.iloen.melon;S.browser_fallback_url=https%3A%2F%2Fm.app.melon.com%2F;end">M2 멜론 (패키지만, 실패 시 멜론 웹)</a>
-<a id="M3" href="https://m.app.melon.com/">M3 멜론 웹 주소(폰이 앱으로 넘기는지)</a>
-<h2>유튜브</h2>
-<a id="Y1" href="https://www.youtube.com/">Y1 유튜브 웹 주소(폰이 앱으로 넘기는지)</a>
-<a id="Y2" href="intent://www.youtube.com/#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url=https%3A%2F%2Fm.youtube.com%2F;end">Y2 유튜브 앱 지정</a>
-<h2>화면</h2>
-<button id="W">W 화면 꺼짐 방지 켜기</button>
-<button id="F">F 전체 화면</button>
-<button id="OL">OL 가로로 고정(전체 화면에서)</button>
-<button id="OP">OP 세로로 고정(전체 화면에서)</button>
-<h2>소리</h2>
-<button id="S">S 20초 뒤 딩 (누른 뒤 화면을 끄거나 다른 앱으로 가 보세요)</button>
-<h2>결과</h2><div id="log"></div>
-<script>
-const log=t=>{document.getElementById('log').textContent+=new Date().toLocaleTimeString()+' '+t+'\n'};
-log('설치된 앱으로 실행: '+(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches));
-let lock=null;
-async function wake(){try{lock=await navigator.wakeLock.request('screen');log('W 꺼짐 방지 켜짐');lock.addEventListener('release',()=>log('W 꺼짐 방지 풀림'))}catch(e){log('W 실패: '+e.name+' '+e.message)}}
-document.getElementById('W').addEventListener('click',wake);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){log('화면 돌아옴');if(lock&&lock.released)wake()}});
-document.getElementById('F').addEventListener('click',async()=>{try{await document.documentElement.requestFullscreen();log('F 전체 화면 됨')}catch(e){log('F 실패: '+e.message)}});
-for(const [id,o] of [['OL','landscape'],['OP','portrait']])document.getElementById(id).addEventListener('click',async()=>{try{await screen.orientation.lock(o);log(id+' 고정 됨: '+o)}catch(e){log(id+' 실패: '+e.name+' '+e.message)}});
-let ac;function ding(){ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.setValueAtTime(.4,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+1.2);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+1.2)}
-document.getElementById('S').addEventListener('click',()=>{ac=ac||new AudioContext();ac.resume();log('S 20초 기다리는 중');setTimeout(()=>{ding();log('S 딩 시도(들렸는지 적어 주세요), 화면 상태: '+document.visibilityState)},20000)});
-for(const a of document.querySelectorAll('a'))a.addEventListener('click',()=>log(a.id+' 누름'));
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
-</script></body></html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Halo</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#7fc2ad">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div class="ui">
+  <div class="bar fade">
+    <div class="seg glass" role="group" aria-label="시계 종류"><button id="bA" aria-pressed="true">아날로그</button><button id="bD" aria-pressed="false">디지털</button></div>
+    <div class="seg glass" role="group" aria-label="화면 방향"><button id="bP" aria-pressed="true">세로</button><button id="bL" aria-pressed="false">가로</button></div>
+    <div class="dots glass" role="group" aria-label="디자인 테마">
+      <button data-t="mint" title="민트" aria-label="민트 테마" aria-pressed="true" style="background:#9fd8c5"></button>
+      <button data-t="peach" title="피치" aria-label="피치 테마" aria-pressed="false" style="background:#f6b896"></button>
+      <button data-t="sky" title="스카이" aria-label="스카이 테마" aria-pressed="false" style="background:#a9cfee"></button>
+      <button data-t="purple" title="퍼플" aria-label="퍼플 테마" aria-pressed="false" style="background:linear-gradient(135deg,#4a4fa3,#b14f93,#f6a37c)"></button>
+    </div>
+  </div>
+  <div class="card glass" id="card">
+    <div class="label fade"><span id="lbl">ANALOG</span><i class="lock" id="lock" title="화면 꺼짐 방지"></i></div>
+    <div class="view" id="analog">
+      <svg class="dial" viewBox="0 0 200 200" aria-label="아날로그 시계">
+        <circle class="facec" cx="100" cy="100" r="96" stroke="rgba(255,255,255,.8)" stroke-width="1.5"/>
+        <g id="ticks"></g>
+        <line id="h" class="hand" x1="100" y1="100" x2="100" y2="56" stroke-width="5" stroke-linecap="round"/>
+        <line id="m" class="hand" x1="100" y1="100" x2="100" y2="26" stroke-width="3" stroke-linecap="round"/>
+        <line id="s" class="sech" x1="100" y1="114" x2="100" y2="20" stroke-width="1.4" stroke-linecap="round"/>
+        <circle class="hub" cx="100" cy="100" r="3.5"/>
+      </svg>
+      <div class="date fade" id="adate"></div>
+    </div>
+    <div class="view" id="digital">
+      <div class="dtime" id="hm"></div>
+      <div class="date fade" id="ddate" style="margin-top:10px"></div>
+      <div class="secbar fade"><i id="sb"></i></div>
+      <div class="secnum fade" id="sn"></div>
+    </div>
+    <div class="view" id="focus">
+      <svg class="ring" viewBox="0 0 200 200" aria-label="집중 타이머">
+        <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="8"/>
+        <circle id="fr" class="sech" cx="100" cy="100" r="88" fill="none" stroke-width="8" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="553 553"/>
+        <text id="ft" x="100" y="108" text-anchor="middle" font-size="40" font-weight="200" style="fill:var(--ink);font-variant-numeric:tabular-nums">25:00</text>
+        <text id="fs" x="100" y="134" text-anchor="middle" font-size="11" style="fill:var(--ink2)">집중</text>
+      </svg>
+      <div class="fbtns fade"><button id="fGo">시작</button><button id="fRe">처음으로</button></div>
+    </div>
+  </div>
+  <div class="dock fade">
+    <a class="ico glass m" id="melon" href="https://www.melon.com/" target="_blank" rel="noopener" aria-label="멜론 열기" title="멜론"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></a>
+    <a class="ico glass y" id="youtube" href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="유튜브 열기" title="유튜브"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg></a>
+    <button class="ico glass f" id="fIco" aria-label="집중 타이머" title="집중 타이머"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg></button>
+  </div>
+</div>
+<script src="timer.js"></script>
+<script src="app.js"></script>
+</body></html>
