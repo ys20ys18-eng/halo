@@ -101,21 +101,23 @@ function toggleFull() {
 
 // 카드 가운데에서 위로 쓸어 올리면 다음 테마(맨 아래 가장자리는 안드로이드 홈 동작이라 카드 안에서만)
 const THEMES = ['mint', 'peach', 'sky', 'purple'];
-let down = null;
-function isSwipeUp(e) {
+let down = null; // 손가락 시작점과 마지막 위치
+function swipedUp() {
   if (!down) return false;
-  const dx = e.clientX - down.x, dy = e.clientY - down.y;
+  const dx = down.lx - down.x, dy = down.ly - down.y;
   down = null;
-  return dy < -60 && Math.abs(dx) < Math.abs(dy);
+  return dy < -40 && Math.abs(dx) < Math.abs(dy);
+}
+
+function nextTheme() {
+  const i = THEMES.indexOf(document.body.dataset.t);
+  setTheme(THEMES[(i + 1) % THEMES.length]);
 }
 
 let lastTap = 0;
 function onCardTap(e) {
   if (e.target.closest('button')) return;
-  if (isSwipeUp(e)) {
-    const i = THEMES.indexOf(document.body.dataset.t);
-    return setTheme(THEMES[(i + 1) % THEMES.length]);
-  }
+  if (swipedUp()) return nextTheme();
   const now = Date.now();
   if (now - lastTap < 350) { toggleFull(); lastTap = 0; } else lastTap = now;
 }
@@ -189,7 +191,9 @@ function bind() {
   $('fIco').addEventListener('click', () => { state.focus = !state.focus; showView(); });
   $('fGo').addEventListener('click', onTimerGo);
   $('fRe').addEventListener('click', () => { state.timer = HaloTimer.reset(); drawTimer(Date.now()); });
-  $('card').addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY }; });
+  $('card').addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY }; });
+  $('card').addEventListener('pointermove', e => { if (down) { down.lx = e.clientX; down.ly = e.clientY; } });
+  $('card').addEventListener('pointercancel', () => { if (swipedUp()) nextTheme(); }); // 브라우저가 손가락을 가로챈 경우
   $('card').addEventListener('pointerup', onCardTap);
   ['pointermove', 'pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, wake));
   document.addEventListener('pointerdown', keepAwake);
