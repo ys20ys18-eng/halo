@@ -28,8 +28,8 @@ body::before{content:"";position:fixed;width:260px;height:260px;border-radius:50
 .land .dial{width:auto;height:min(230px,100%)}
 .hand{stroke:var(--ink)}.sech{stroke:var(--accent)}.hub{fill:var(--accent)}.tk{stroke:var(--ink)}.tk2{stroke:var(--tick2)}.facec{fill:var(--face)}
 .date{font-size:14px;color:var(--ink2)}
-.dtime{font-size:88px;font-weight:200;letter-spacing:2px;font-variant-numeric:tabular-nums;line-height:1}
-body[data-t=purple] .dtime{font-weight:300}
+.dtime{font-size:88px;font-weight:400;letter-spacing:2px;font-variant-numeric:tabular-nums;line-height:1}
+body[data-t=purple] .dtime{font-weight:500}
 .land .dtime{font-size:110px}
 #hm i{font-style:normal}
 .secbar{width:70%;height:3px;border-radius:3px;background:rgba(255,255,255,.5);margin-top:22px;overflow:hidden}
