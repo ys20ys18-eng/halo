@@ -199,6 +199,8 @@ function bind() {
   $('card').addEventListener('pointerup', onCardTap);
   ['pointermove', 'pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, wake));
   document.addEventListener('pointerdown', keepAwake);
+  // 폰: 웹 앱은 아래 줄을 못 없애서, 화면을 처음 누를 때 전체 화면으로(12-18 사용자 선택, 안드로이드 안내글은 감수)
+  if (isTouch) document.addEventListener('pointerdown', () => { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {}); });
   document.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); toggleFull(); } }); // 버튼은 Space로 누름
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) document.body.classList.remove('full'); });
   document.addEventListener('visibilitychange', keepAwake);
