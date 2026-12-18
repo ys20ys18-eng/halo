@@ -52,8 +52,10 @@ function setFace(face) {
 }
 
 // ---- 테마 ----
+const BAR_COLOR = { mint: '#bfe7d9', peach: '#fcd9c5', sky: '#d3e9f8', purple: '#4a4fa3' }; // 폰 위쪽 상태 표시줄 색
 function setTheme(t) {
   document.body.dataset.t = t;
+  document.querySelector('meta[name=theme-color]').content = BAR_COLOR[t] || BAR_COLOR.mint;
   store.set('theme', t);
   document.querySelectorAll('.dots button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t));
 }
