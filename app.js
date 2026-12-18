@@ -99,9 +99,23 @@ function toggleFull() {
   else if (!on && document.fullscreenElement) document.exitFullscreen();
 }
 
+// 카드 가운데에서 위로 쓸어 올리면 다음 테마(맨 아래 가장자리는 안드로이드 홈 동작이라 카드 안에서만)
+const THEMES = ['mint', 'peach', 'sky', 'purple'];
+let down = null;
+function isSwipeUp(e) {
+  if (!down) return false;
+  const dx = e.clientX - down.x, dy = e.clientY - down.y;
+  down = null;
+  return dy < -60 && Math.abs(dx) < Math.abs(dy);
+}
+
 let lastTap = 0;
 function onCardTap(e) {
   if (e.target.closest('button')) return;
+  if (isSwipeUp(e)) {
+    const i = THEMES.indexOf(document.body.dataset.t);
+    return setTheme(THEMES[(i + 1) % THEMES.length]);
+  }
   const now = Date.now();
   if (now - lastTap < 350) { toggleFull(); lastTap = 0; } else lastTap = now;
 }
@@ -175,6 +189,7 @@ function bind() {
   $('fIco').addEventListener('click', () => { state.focus = !state.focus; showView(); });
   $('fGo').addEventListener('click', onTimerGo);
   $('fRe').addEventListener('click', () => { state.timer = HaloTimer.reset(); drawTimer(Date.now()); });
+  $('card').addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY }; });
   $('card').addEventListener('pointerup', onCardTap);
   ['pointermove', 'pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, wake));
   document.addEventListener('pointerdown', keepAwake);

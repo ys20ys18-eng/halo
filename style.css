@@ -18,7 +18,7 @@ body::before{content:"";position:fixed;width:260px;height:260px;border-radius:50
 .dots{display:flex;gap:8px;padding:8px 10px;border-radius:999px}
 .dots button{width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.8);cursor:pointer;padding:0}
 .dots button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
-.card{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;min-height:0;transition:background .5s,border-color .5s,box-shadow .5s}
+.card{touch-action:none;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;min-height:0;transition:background .5s,border-color .5s,box-shadow .5s}
 .label{align-self:flex-start;font-size:11px;letter-spacing:2px;color:var(--ink2);font-weight:600}
 .lock{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:6px;vertical-align:middle;background:var(--ink2)}
 .lock.on{background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 25%,transparent)}
