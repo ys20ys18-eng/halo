@@ -93,6 +93,8 @@ function wake() {
 function toggleFull() {
   const on = !document.body.classList.contains('full');
   document.body.classList.toggle('full', on);
+  // 설치한 앱은 처음부터 전체 화면이라 크롬의 '전체 화면 종료' 안내글이 뜨지 않게 API를 부르지 않음
+  if (matchMedia('(display-mode: fullscreen)').matches) return;
   if (on && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
   else if (!on && document.fullscreenElement) document.exitFullscreen();
 }
@@ -119,7 +121,7 @@ async function setOrient(o) {
     return applyOrient();
   }
   try {
-    if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
+    if (!document.fullscreenElement && !matchMedia('(display-mode: fullscreen)').matches) await document.documentElement.requestFullscreen();
     await screen.orientation.lock(o);
   } catch (e) {
     console.warn('방향 고정 실패, 폰 방향을 따름:', e.name, e.message);
