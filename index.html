@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Halo 폰 시험</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#7fc2ad">
+<style>body{font-family:system-ui,sans-serif;margin:0;padding:16px;background:#eef4f2;color:#2f4a44}h1{font-size:20px}h2{font-size:15px;margin:18px 0 6px}
+a,button{display:block;width:100%;margin:6px 0;padding:12px;border-radius:12px;border:1px solid #9fd8c5;background:#fff;color:#2f4a44;font-size:15px;text-align:left;text-decoration:none}
+#log{white-space:pre-wrap;background:#fff;border-radius:12px;padding:10px;font-size:13px;min-height:60px}</style></head><body>
+<h1>Halo 폰 시험 v1</h1>
+<p>각 버튼을 누르고 무엇이 열렸는지 적어 주세요(예: "M1 앱 열림, M2 아무 일 없음").</p>
+<h2>멜론</h2>
+<a id="M1" href="intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.iloen.melon;S.browser_fallback_url=https%3A%2F%2Fm.app.melon.com%2F;end">M1 멜론 (앱 시작 화면 요청, 실패 시 멜론 웹)</a>
+<a id="M2" href="intent://#Intent;package=com.iloen.melon;S.browser_fallback_url=https%3A%2F%2Fm.app.melon.com%2F;end">M2 멜론 (패키지만, 실패 시 멜론 웹)</a>
+<a id="M3" href="https://m.app.melon.com/">M3 멜론 웹 주소(폰이 앱으로 넘기는지)</a>
+<h2>유튜브</h2>
+<a id="Y1" href="https://www.youtube.com/">Y1 유튜브 웹 주소(폰이 앱으로 넘기는지)</a>
+<a id="Y2" href="intent://www.youtube.com/#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url=https%3A%2F%2Fm.youtube.com%2F;end">Y2 유튜브 앱 지정</a>
+<h2>화면</h2>
+<button id="W">W 화면 꺼짐 방지 켜기</button>
+<button id="F">F 전체 화면</button>
+<button id="OL">OL 가로로 고정(전체 화면에서)</button>
+<button id="OP">OP 세로로 고정(전체 화면에서)</button>
+<h2>소리</h2>
+<button id="S">S 20초 뒤 딩 (누른 뒤 화면을 끄거나 다른 앱으로 가 보세요)</button>
+<h2>결과</h2><div id="log"></div>
+<script>
+const log=t=>{document.getElementById('log').textContent+=new Date().toLocaleTimeString()+' '+t+'\n'};
+log('설치된 앱으로 실행: '+(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches));
+let lock=null;
+async function wake(){try{lock=await navigator.wakeLock.request('screen');log('W 꺼짐 방지 켜짐');lock.addEventListener('release',()=>log('W 꺼짐 방지 풀림'))}catch(e){log('W 실패: '+e.name+' '+e.message)}}
+document.getElementById('W').addEventListener('click',wake);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){log('화면 돌아옴');if(lock&&lock.released)wake()}});
+document.getElementById('F').addEventListener('click',async()=>{try{await document.documentElement.requestFullscreen();log('F 전체 화면 됨')}catch(e){log('F 실패: '+e.message)}});
+for(const [id,o] of [['OL','landscape'],['OP','portrait']])document.getElementById(id).addEventListener('click',async()=>{try{await screen.orientation.lock(o);log(id+' 고정 됨: '+o)}catch(e){log(id+' 실패: '+e.name+' '+e.message)}});
+let ac;function ding(){ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.setValueAtTime(.4,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+1.2);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+1.2)}
+document.getElementById('S').addEventListener('click',()=>{ac=ac||new AudioContext();ac.resume();log('S 20초 기다리는 중');setTimeout(()=>{ding();log('S 딩 시도(들렸는지 적어 주세요), 화면 상태: '+document.visibilityState)},20000)});
+for(const a of document.querySelectorAll('a'))a.addEventListener('click',()=>log(a.id+' 누름'));
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
