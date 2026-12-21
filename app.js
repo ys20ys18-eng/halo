@@ -30,6 +30,7 @@ function drawClock(d) {
   $('ddate').textContent = ds;
   $('sb').style.width = `${(s + 1) / 60 * 100}%`;
   $('sn').textContent = `${p2(s)}초`;
+  $('dr').style.strokeDashoffset = 439.82 * (1 - (s + 1) / 60); // 블루 테마의 초 고리
 }
 
 function showView() {
@@ -53,9 +54,14 @@ function setFace(face) {
 }
 
 // ---- 테마 ----
-const BAR_COLOR = { mint: '#bfe7d9', peach: '#fcd9c5', sky: '#d3e9f8', purple: '#4a4fa3' }; // 폰 위쪽 상태 표시줄 색
+const BAR_COLOR = { // 폰 위쪽 상태 표시줄 색
+  mint: '#bfe7d9', peach: '#fcd9c5', sky: '#d3e9f8', purple: '#4a4fa3', yellow: '#f7f7f7', teal: '#f2fbfa', pink: '#fff7f8',
+  beige: '#ede8dc', violet: '#f7f2f9', green: '#16301e', blue: '#0a0b0d', red: '#141414', orange: '#101010', black: '#000000',
+};
+const GLASS = ['mint', 'peach', 'sky', 'purple']; // 나머지 10종은 유리 효과 없는 단색 카드
 function setTheme(t) {
   document.body.dataset.t = t;
+  document.body.classList.toggle('flat', !GLASS.includes(t));
   document.querySelector('meta[name=theme-color]').content = BAR_COLOR[t] || BAR_COLOR.mint;
   store.set('theme', t);
   document.querySelectorAll('.dots button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t));
@@ -116,7 +122,7 @@ function toggleFull() {
 }
 
 // 카드 가운데에서 위로 쓸어 올리면 다음 테마(맨 아래 가장자리는 안드로이드 홈 동작이라 카드 안에서만)
-const THEMES = ['mint', 'peach', 'sky', 'purple'];
+const THEMES = [...document.querySelectorAll('.dots button')].map(b => b.dataset.t);
 let down = null; // 손가락 시작점과 마지막 위치
 function swipedUp() {
   if (!down) return false;
@@ -223,7 +229,7 @@ function bind() {
 }
 
 drawTicks();
-setTheme(store.get('theme', 'mint'));
+setTheme(BAR_COLOR[store.get('theme')] ? store.get('theme') : 'mint');
 setLinks();
 applyOrient();
 showView();

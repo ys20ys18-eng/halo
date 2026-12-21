@@ -16,10 +16,20 @@
       <button data-t="peach" title="피치" aria-label="피치 테마" aria-pressed="false" style="background:#f6b896"></button>
       <button data-t="sky" title="스카이" aria-label="스카이 테마" aria-pressed="false" style="background:#a9cfee"></button>
       <button data-t="purple" title="퍼플" aria-label="퍼플 테마" aria-pressed="false" style="background:linear-gradient(135deg,#4a4fa3,#b14f93,#f6a37c)"></button>
+      <button data-t="yellow" title="옐로우" aria-label="옐로우 테마" aria-pressed="false" style="background:#FFE500"></button>
+      <button data-t="teal" title="틸" aria-label="틸 테마" aria-pressed="false" style="background:#00CCBC"></button>
+      <button data-t="pink" title="핑크" aria-label="핑크 테마" aria-pressed="false" style="background:#FF5160"></button>
+      <button data-t="beige" title="베이지" aria-label="베이지 테마" aria-pressed="false" style="background:#D9CDB4"></button>
+      <button data-t="violet" title="바이올렛" aria-label="바이올렛 테마" aria-pressed="false" style="background:#5F0080"></button>
+      <button data-t="green" title="그린" aria-label="그린 테마" aria-pressed="false" style="background:#1ED760"></button>
+      <button data-t="blue" title="블루" aria-label="블루 테마" aria-pressed="false" style="background:#0052FF"></button>
+      <button data-t="red" title="레드" aria-label="레드 테마" aria-pressed="false" style="background:#E50914"></button>
+      <button data-t="orange" title="오렌지" aria-label="오렌지 테마" aria-pressed="false" style="background:#FC5200"></button>
+      <button data-t="black" title="블랙" aria-label="블랙 테마" aria-pressed="false" style="background:#16181C"></button>
     </div>
   </div>
   <div class="card glass" id="card">
-    <div class="label fade"><span id="lbl">ANALOG</span><i class="lock" id="lock" title="화면 꺼짐 방지"></i><span class="ver">v0.1.15</span></div>
+    <div class="label fade"><span id="lbl">ANALOG</span><i class="lock" id="lock" title="화면 꺼짐 방지"></i><span class="ver">v0.2.0</span></div>
     <div class="view" id="analog">
       <svg class="dial" viewBox="0 0 200 200" aria-label="아날로그 시계">
         <circle class="facec" cx="100" cy="100" r="96" stroke="rgba(255,255,255,.8)" stroke-width="1.5"/>
@@ -32,7 +42,7 @@
       <div class="date fade" id="adate"></div>
     </div>
     <div class="view" id="digital">
-      <div class="dtime" id="hm"></div>
+      <div class="dwrap"><svg class="dring" viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="70"/><circle id="dr" cx="80" cy="80" r="70" stroke-dasharray="439.82" stroke-dashoffset="439.82"/></svg><div class="dtime" id="hm"></div></div>
       <div class="date fade" id="ddate" style="margin-top:10px"></div>
       <div class="secbar fade"><i id="sb"></i></div>
       <div class="secnum fade" id="sn"></div>
