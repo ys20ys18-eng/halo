@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZENITH Halo v2 — 시계 16종 테마</title>
+<title>ZENITH Halo v2 — 시계 18종 테마</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
@@ -444,15 +444,15 @@
   .c-coinbase .cb-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #8590A4; }
   .c-coinbase .cb-brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: #FFFFFF; }
   .c-coinbase .cb-dot { width: 9px; height: 9px; border-radius: 50%; background: #05B16C; box-shadow: 0 0 8px rgba(5, 177, 108, 0.78); }
-  .c-coinbase .cb-main { display: flex; align-items: center; justify-content: space-between; gap: clamp(18px, 4vw, 44px); margin: 16px 0; flex: 1; }
-  .c-coinbase .cb-ring-wrap { position: relative; width: clamp(160px, 34vh, 300px); height: clamp(160px, 34vh, 300px); flex-shrink: 0; display: grid; place-items: center; }
+  .c-coinbase .cb-main { display: flex; align-items: center; justify-content: center; gap: clamp(24px, 5vw, 56px); margin: 12px 0; flex: 1; }
+  .c-coinbase .cb-ring-wrap { position: relative; width: clamp(148px, min(42vh, 34vw), 260px); height: clamp(148px, min(42vh, 34vw), 260px); flex-shrink: 0; display: grid; place-items: center; }
   .c-coinbase .cb-ring-svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
   .c-coinbase .cb-ring-track { fill: none; stroke: #1E2025; stroke-width: 6; }
   .c-coinbase .cb-ring-prog { fill: none; stroke: #0052FF; stroke-width: 6; stroke-linecap: round; filter: drop-shadow(0 0 8px rgba(30, 104, 255, 0.78)); transition: stroke-dashoffset 0.35s linear; }
   .c-coinbase .cb-ring-inner { text-align: center; line-height: 1.04; }
-  .c-coinbase .cb-hm { font-size: clamp(34px, 7vw, 76px); font-weight: 700; letter-spacing: -0.03em; }
-  .c-coinbase .cb-ss-sub { font-family: var(--font-mono); font-size: clamp(14px, 2.2vw, 24px); font-weight: 600; color: #4081FF; margin-top: 6px; }
-  .c-coinbase .cb-side { display: flex; flex-direction: column; gap: 12px; align-items: flex-end; text-align: right; flex: 1; }
+  .c-coinbase .cb-hm { font-size: clamp(32px, min(8.5vh, 6.2vw), 64px); font-weight: 700; letter-spacing: -0.03em; }
+  .c-coinbase .cb-ss-sub { font-family: var(--font-mono); font-size: clamp(13px, 2vw, 22px); font-weight: 600; color: #4081FF; margin-top: 6px; }
+  .c-coinbase .cb-side { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; text-align: left; flex: 0 1 auto; }
   .c-coinbase .cb-date { font-size: clamp(14px, 2vw, 20px); color: #E2E6EE; font-weight: 600; }
   .c-coinbase .cb-tz { font-family: var(--font-mono); font-size: 12px; color: #8590A4; background: #15171C; border: 1px solid #1E2025; border-radius: 9999px; padding: 4px 12px; }
   .c-coinbase .cb-timer { font-size: 13px; font-weight: 700; color: #FFFFFF; background: #0052FF; border-radius: 9999px; padding: 7px 16px; box-shadow: 0 4px 16px rgba(0, 82, 255, 0.42); }
@@ -526,19 +526,75 @@
   .c-x .xx-pill { background: #E7E9EA; color: #000000; font-weight: 800; padding: 4px 14px; border-radius: 9999px; }
 
   /* =========================================================
-     THEME 11: ANALOG CLASSIC (Gold / Dark)
+     THEME 11: GLASS AURORA (Indigo / Dark)
      ========================================================= */
-  .c-analog {
-    background: radial-gradient(circle at 50% 42%, #1D2230 0%, #0C0E14 78%);
+  .c-aurora {
+    background: radial-gradient(circle at 18% 22%, rgba(99, 102, 241, 0.42), transparent 52%), radial-gradient(circle at 82% 78%, rgba(45, 212, 191, 0.32), transparent 50%), #0B1020;
     color: #F8FAFC;
-    border: 1px solid #2A3142;
-    border-radius: 24px;
-    padding: clamp(20px, 3.6vw, 38px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 26px;
+    padding: clamp(22px, 4vw, 42px);
   }
-  .c-analog .an-top, .c-analog .an-foot { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #94A3B8; letter-spacing: 0.08em; }
-  .c-analog .an-center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
-  .c-analog .an-svg { width: clamp(190px, 38vh, 300px); height: clamp(190px, 38vh, 300px); filter: drop-shadow(0 10px 26px rgba(0, 0, 0, 0.45)); }
-  .c-analog .an-digital { font-family: var(--font-mono); font-size: 14px; color: #F5C451; font-weight: 700; letter-spacing: 0.1em; }
+  .c-aurora .au-top, .c-aurora .au-foot { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #CBD5E1; }
+  .c-aurora .au-glass {
+    margin: 16px 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 22px;
+    padding: clamp(18px, 3.5vw, 36px);
+    backdrop-filter: blur(12px);
+  }
+  .c-aurora .au-hm { font-size: clamp(56px, 12vw, 134px); font-weight: 800; line-height: 0.96; letter-spacing: -0.04em; color: #FFFFFF; }
+  .c-aurora .au-sub { margin-top: 10px; font-family: var(--font-mono); font-size: clamp(14px, 2.2vw, 22px); color: #5EEAD4; font-weight: 700; }
+
+  /* =========================================================
+     THEME 12: MINIMAL SLATE (Braun / Light)
+     ========================================================= */
+  .c-slate {
+    background: #EFEFEF;
+    color: #18181B;
+    border: 1px solid #D4D4D8;
+    border-radius: 20px;
+    padding: clamp(22px, 4vw, 44px);
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.8);
+  }
+  .c-slate .sl-top, .c-slate .sl-foot { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: #52525B; letter-spacing: 0.08em; }
+  .c-slate .sl-dot { width: 10px; height: 10px; border-radius: 50%; background: #F97316; display: inline-block; margin-right: 6px; }
+  .c-slate .sl-lcd {
+    flex: 1;
+    margin: 16px 0;
+    background: #FFFFFF;
+    border: 2px solid #D4D4D8;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(18px, 3.5vw, 32px);
+  }
+  .c-slate .sl-hm { font-size: clamp(54px, 11.5vw, 132px); font-weight: 800; line-height: 0.96; letter-spacing: -0.04em; color: #18181B; }
+  .c-slate .sl-sec { margin-top: 8px; font-family: var(--font-mono); font-size: clamp(15px, 2.4vw, 24px); font-weight: 700; color: #F97316; }
+
+  /* =========================================================
+     THEME 13: SUNSET GLOW (Warm Gradient / Dark)
+     ========================================================= */
+  .c-sunset {
+    background: linear-gradient(145deg, #2D123A 0%, #7C2D53 48%, #EA580C 100%);
+    color: #FFF7ED;
+    border: 1px solid rgba(255, 237, 213, 0.22);
+    border-radius: 24px;
+    padding: clamp(24px, 4vw, 44px);
+  }
+  .c-sunset .sn-top, .c-sunset .sn-foot { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: rgba(255, 247, 237, 0.82); font-weight: 600; }
+  .c-sunset .sn-center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .c-sunset .sn-hm { font-size: clamp(60px, 13vw, 146px); font-weight: 900; line-height: 0.92; letter-spacing: -0.05em; color: #FFFFFF; text-shadow: 0 8px 28px rgba(45, 18, 58, 0.35); }
+  .c-sunset .sn-bar { width: min(100%, 420px); height: 6px; background: rgba(255, 255, 255, 0.24); border-radius: 9999px; overflow: hidden; margin-top: 16px; }
+  .c-sunset .sn-fill { height: 100%; background: #FDE68A; transition: width 0.25s linear; }
 
   /* =========================================================
      THEME 12: RETRO FLIP (Amber / Dark)
@@ -664,7 +720,9 @@
     .c-strava .st-v { font-size: 15px; }
     .c-x .xx-flaps { gap: 8px; margin: 12px 0; }
     .c-x .xx-tile { padding: 20px 4px; font-size: clamp(32px, 10vw, 52px); }
-    .c-analog .an-svg { width: min(62vw, 230px); height: min(62vw, 230px); }
+    .c-aurora .au-hm { font-size: clamp(44px, 14vw, 72px); }
+    .c-slate .sl-hm { font-size: clamp(44px, 14vw, 72px); }
+    .c-sunset .sn-hm { font-size: clamp(46px, 14.5vw, 76px); }
     .c-flip .fl-board { gap: 10px; margin: 10px 0; }
     .c-flip .fl-card { padding: 26px 6px; }
     .c-flip .fl-num { font-size: clamp(46px, 14vw, 76px); }
@@ -679,7 +737,6 @@
 <link rel="icon" href="icon-192.png">
 </head>
 <body class="theme-coinbase">
-  <button type="button" class="fs-exit" id="fs-exit-btn">✕ 닫기 (ESC)</button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <div class="app">
@@ -698,14 +755,15 @@
           <option value="netflix">08 · Netflix (레드 · Dark)</option>
           <option value="strava">09 · Strava (오렌지 · Dark)</option>
           <option value="x">10 · X (블랙 · Dark)</option>
-          <option value="analog">11 · Analog Classic (아날로그 · Dark)</option>
-          <option value="flip">12 · Retro Flip (플립 시계 · Dark)</option>
-          <option value="neon">13 · Neon Cyber (네온 · Dark)</option>
-          <option value="standby">14 · StandBy Bold (스탠바이 · Dark)</option>
-          <option value="editorial">15 · Editorial Serif (세리프 · Light)</option>
-          <option value="terminal">16 · Matrix Terminal (그린 터미널 · Dark)</option>
+          <option value="aurora">11 · Glass Aurora (오로라 · Dark)</option>
+          <option value="slate">12 · Minimal Slate (슬레이트 · Light)</option>
+          <option value="sunset">13 · Sunset Glow (선셋 · Dark)</option>
+          <option value="flip">14 · Retro Flip (플립 시계 · Dark)</option>
+          <option value="neon">15 · Neon Cyber (네온 · Dark)</option>
+          <option value="standby">16 · StandBy Bold (스탠바이 · Dark)</option>
+          <option value="editorial">17 · Editorial Serif (세리프 · Light)</option>
+          <option value="terminal">18 · Matrix Terminal (그린 터미널 · Dark)</option>
         </select>
-        <button type="button" class="btn btn-primary" id="fs-enter-btn" title="Enter 키로도 전환 가능">⛶ 전체화면</button>
       </div>
     </header>
 
@@ -850,34 +908,34 @@
         <div class="xx-foot"><span>X · 블랙/모노톤</span><span class="xx-pill num-tab js-focus-label">집중 25:00</span></div>
       </section>
 
-      <!-- 11. ANALOG CLASSIC -->
-      <section class="clock-panel c-analog" data-theme="analog">
-        <div class="an-top"><span>HALO CHRONOGRAPH</span><span class="js-date-kr">----.--.-- ---</span></div>
-        <div class="an-center">
-          <svg class="an-svg" viewBox="0 0 200 200" aria-label="아날로그 시계">
-            <circle cx="100" cy="100" r="92" fill="#111622" stroke="#334155" stroke-width="3"></circle>
-            <g stroke="#94A3B8" stroke-linecap="round">
-              <line x1="100" y1="16" x2="100" y2="28" stroke="#F5C451" stroke-width="3.5"></line>
-              <line x1="184" y1="100" x2="172" y2="100" stroke="#F5C451" stroke-width="3.5"></line>
-              <line x1="100" y1="184" x2="100" y2="172" stroke="#F5C451" stroke-width="3.5"></line>
-              <line x1="16" y1="100" x2="28" y2="100" stroke="#F5C451" stroke-width="3.5"></line>
-              <line x1="142" y1="27" x2="137" y2="35" stroke-width="2"></line>
-              <line x1="173" y1="58" x2="165" y2="63" stroke-width="2"></line>
-              <line x1="173" y1="142" x2="165" y2="137" stroke-width="2"></line>
-              <line x1="142" y1="173" x2="137" y2="165" stroke-width="2"></line>
-              <line x1="58" y1="173" x2="63" y2="165" stroke-width="2"></line>
-              <line x1="27" y1="142" x2="35" y2="137" stroke-width="2"></line>
-              <line x1="27" y1="58" x2="35" y2="63" stroke-width="2"></line>
-              <line x1="58" y1="27" x2="63" y2="35" stroke-width="2"></line>
-            </g>
-            <line class="js-hand-h" x1="100" y1="100" x2="100" y2="52" stroke="#F8FAFC" stroke-width="6" stroke-linecap="round"></line>
-            <line class="js-hand-m" x1="100" y1="100" x2="100" y2="32" stroke="#E2E8F0" stroke-width="4" stroke-linecap="round"></line>
-            <line class="js-hand-s" x1="100" y1="114" x2="100" y2="24" stroke="#F5C451" stroke-width="2" stroke-linecap="round"></line>
-            <circle cx="100" cy="100" r="5.5" fill="#F5C451"></circle>
-          </svg>
-          <div class="an-digital num-tab js-hms">--:--:--</div>
+      <!-- 11. GLASS AURORA -->
+      <section class="clock-panel c-aurora" data-theme="aurora">
+        <div class="au-top"><span>HALO AURORA</span><span class="js-date-kr">----.--.-- ---</span></div>
+        <div class="au-glass num-tab">
+          <div class="au-hm js-hm">--:--</div>
+          <div class="au-sub">SEC :<span class="js-ss">--</span> · <span class="js-focus-label">집중 25:00</span></div>
         </div>
-        <div class="an-foot"><span>Analog · 클래식 골드</span><span class="num-tab js-focus-label">집중 25:00</span></div>
+        <div class="au-foot"><span>Aurora · 오로라 글래스</span><span class="js-date-en">----.--.-- · ---</span></div>
+      </section>
+
+      <!-- 12. MINIMAL SLATE -->
+      <section class="clock-panel c-slate" data-theme="slate">
+        <div class="sl-top"><span><span class="sl-dot"></span>HALO DESK</span><span class="js-date-kr">----.--.-- ---</span></div>
+        <div class="sl-lcd num-tab">
+          <div class="sl-hm js-hm">--:--</div>
+          <div class="sl-sec">:<span class="js-ss">--</span></div>
+        </div>
+        <div class="sl-foot"><span>Slate · 미니멀 라이트</span><span class="num-tab js-focus-label">집중 25:00</span></div>
+      </section>
+
+      <!-- 13. SUNSET GLOW -->
+      <section class="clock-panel c-sunset" data-theme="sunset">
+        <div class="sn-top"><span>HALO SUNSET</span><span class="js-date-en">----.--.-- · ---</span></div>
+        <div class="sn-center num-tab">
+          <div class="sn-hm js-hm">--:--</div>
+          <div class="sn-bar"><div class="sn-fill js-sec-bar" style="width:0%"></div></div>
+        </div>
+        <div class="sn-foot"><span>Sunset · 선셋 글로우</span><span class="num-tab js-focus-label">집중 25:00</span></div>
       </section>
 
       <!-- 12. RETRO FLIP -->
@@ -959,12 +1017,14 @@
     netflix:   { bg: '#141414', ink: '#FFFFFF', accent: '#E50914', light: false, label: '08 Netflix' },
     strava:    { bg: '#101010', ink: '#FFFFFF', accent: '#FC5200', light: false, label: '09 Strava' },
     x:         { bg: '#000000', ink: '#E7E9EA', accent: '#E7E9EA', light: false, label: '10 X' },
-    analog:    { bg: '#0C0E14', ink: '#F8FAFC', accent: '#F5C451', light: false, label: '11 Analog Classic' },
-    flip:      { bg: '#141414', ink: '#F5F5F4', accent: '#F59E0B', light: false, label: '12 Retro Flip' },
-    neon:      { bg: '#070812', ink: '#00F5D4', accent: '#00F5D4', light: false, label: '13 Neon Cyber' },
-    standby:   { bg: '#000000', ink: '#FFFFFF', accent: '#FF6B57', light: false, label: '14 StandBy Bold' },
-    editorial: { bg: '#FAF7F2', ink: '#181512', accent: '#7C6A54', light: true,  label: '15 Editorial Serif' },
-    terminal:  { bg: '#040B06', ink: '#4ADE80', accent: '#4ADE80', light: false, label: '16 Matrix Terminal' },
+    aurora:    { bg: '#0B1020', ink: '#F8FAFC', accent: '#5EEAD4', light: false, label: '11 Glass Aurora' },
+    slate:     { bg: '#EFEFEF', ink: '#18181B', accent: '#F97316', light: true,  label: '12 Minimal Slate' },
+    sunset:    { bg: '#2D123A', ink: '#FFF7ED', accent: '#FDE68A', light: false, label: '13 Sunset Glow' },
+    flip:      { bg: '#141414', ink: '#F5F5F4', accent: '#F59E0B', light: false, label: '14 Retro Flip' },
+    neon:      { bg: '#070812', ink: '#00F5D4', accent: '#00F5D4', light: false, label: '15 Neon Cyber' },
+    standby:   { bg: '#000000', ink: '#FFFFFF', accent: '#FF6B57', light: false, label: '16 StandBy Bold' },
+    editorial: { bg: '#FAF7F2', ink: '#181512', accent: '#7C6A54', light: true,  label: '17 Editorial Serif' },
+    terminal:  { bg: '#040B06', ink: '#4ADE80', accent: '#4ADE80', light: false, label: '18 Matrix Terminal' },
   };
   const THEME_IDS = Object.keys(THEMES);
   let currentTheme = 'coinbase';
@@ -1071,13 +1131,6 @@
     document.querySelectorAll('.js-sec-bar').forEach(el => el.style.width = `${clampedPct.toFixed(1)}%`);
     document.querySelectorAll('.js-sec-ring').forEach(el => el.style.strokeDashoffset = ringOffset.toFixed(2));
     document.querySelectorAll('.js-ampm').forEach(el => el.textContent = now.getHours() >= 12 ? 'PM' : 'AM');
-
-    const secDeg = (now.getSeconds() + now.getMilliseconds() / 1000) * 6;
-    const minDeg = (now.getMinutes() + now.getSeconds() / 60) * 6;
-    const hourDeg = ((now.getHours() % 12) + now.getMinutes() / 60) * 30;
-    document.querySelectorAll('.js-hand-h').forEach(el => el.setAttribute('transform', `rotate(${hourDeg.toFixed(2)} 100 100)`));
-    document.querySelectorAll('.js-hand-m').forEach(el => el.setAttribute('transform', `rotate(${minDeg.toFixed(2)} 100 100)`));
-    document.querySelectorAll('.js-hand-s').forEach(el => el.setAttribute('transform', `rotate(${secDeg.toFixed(2)} 100 100)`));
   }
   updateClock();
   setInterval(updateClock, 250);
@@ -1170,10 +1223,7 @@
   document.querySelectorAll('.js-toggle-timer').forEach(btn => btn.addEventListener('click', toggleTimer));
   renderTimer();
 
-  // Fullscreen (Enter + Button + ESC)
-  const fsEnterBtn = document.getElementById('fs-enter-btn');
-  const fsExitBtn = document.getElementById('fs-exit-btn');
-
+  // Fullscreen (Double-tap / Double-click + Enter / ESC)
   function enterFullscreen() {
     document.body.classList.add('is-fullscreen');
     if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
@@ -1188,8 +1238,21 @@
     }
   }
 
-  fsEnterBtn.addEventListener('click', enterFullscreen);
-  fsExitBtn.addEventListener('click', exitFullscreen);
+  function toggleFullscreen() {
+    if (document.body.classList.contains('is-fullscreen')) {
+      exitFullscreen();
+    } else {
+      enterFullscreen();
+    }
+  }
+
+  const stageWrap = document.querySelector('.stage-wrap');
+  if (stageWrap) {
+    stageWrap.addEventListener('dblclick', (e) => {
+      if (isInteractive(e.target)) return;
+      toggleFullscreen();
+    });
+  }
 
   document.addEventListener('keydown', (e) => {
     const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
@@ -1226,9 +1289,12 @@
     }
   }
 
-  // 모바일 터치: touchstart -> touchmove(좌표 추적 + 새로고침 방지) -> touchend/touchcancel
+  // 모바일 터치: touchstart -> touchmove(좌표 추적 + 새로고침 방지) -> touchend/touchcancel + 더블탭 전체화면
   let tActive = false;
   let tStartX = 0, tStartY = 0, tLastX = 0, tLastY = 0;
+  let lastTapAt = 0;
+  let lastTapX = 0, lastTapY = 0;
+
   document.addEventListener('touchstart', (e) => {
     if (!e.touches || e.touches.length !== 1 || isInteractive(e.target)) return;
     tActive = true;
@@ -1243,10 +1309,28 @@
     e.preventDefault();
   }, { passive: false });
 
-  function finishTouch() {
+  function finishTouch(e) {
     if (!tActive) return;
     tActive = false;
-    triggerSwipe(tLastX - tStartX, tLastY - tStartY);
+    const dx = tLastX - tStartX;
+    const dy = tLastY - tStartY;
+    if (Math.abs(dy) >= 30 && Math.abs(dy) > Math.abs(dx) * 0.9) {
+      lastTapAt = 0;
+      triggerSwipe(dx, dy);
+      return;
+    }
+    // 움직임이 작은 탭(20px 이하)이 시계 영역에서 320ms 안에 2번 연속이면 전체화면 전환
+    if (e && e.type === 'touchend' && Math.hypot(dx, dy) <= 20 && stageWrap && stageWrap.contains(e.target)) {
+      const nowMs = Date.now();
+      if (nowMs - lastTapAt <= 320 && Math.hypot(tLastX - lastTapX, tLastY - lastTapY) <= 48) {
+        lastTapAt = 0;
+        toggleFullscreen();
+      } else {
+        lastTapAt = nowMs;
+        lastTapX = tLastX;
+        lastTapY = tLastY;
+      }
+    }
   }
   document.addEventListener('touchend', finishTouch, { passive: true });
   document.addEventListener('touchcancel', finishTouch, { passive: true });
