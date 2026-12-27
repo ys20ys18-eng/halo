@@ -260,19 +260,16 @@
   }
   body.is-fullscreen .topbar,
   body.is-fullscreen .dock {
-    display: none;
-  }
-  body.is-fullscreen .fs-exit {
-    display: inline-flex;
+    display: none !important;
   }
   body.is-fullscreen .app {
-    padding: clamp(20px, 4vw, 48px);
+    padding: clamp(10px, 2.5vw, 28px);
+    gap: 0;
   }
   body.is-fullscreen .clock-panel {
-    width: min(94vw, 1080px);
-    max-height: min(76vh, 660px);
-    height: auto;
-    min-height: min(58vh, 460px);
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
   }
 
   /* Toast */
@@ -1224,6 +1221,8 @@
   renderTimer();
 
   // Fullscreen (Double-tap / Double-click + Enter / ESC)
+  let lastFsToggleAt = 0;
+
   function enterFullscreen() {
     document.body.classList.add('is-fullscreen');
     if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
@@ -1239,6 +1238,9 @@
   }
 
   function toggleFullscreen() {
+    const nowMs = Date.now();
+    if (nowMs - lastFsToggleAt < 380) return;
+    lastFsToggleAt = nowMs;
     if (document.body.classList.contains('is-fullscreen')) {
       exitFullscreen();
     } else {
@@ -1289,7 +1291,7 @@
     }
   }
 
-  // 모바일 터치: touchstart -> touchmove(좌표 추적 + 새로고침 방지) -> touchend/touchcancel + 더블탭 전체화면
+  // 모바일 터치: 두 번째 톡 닿는 순간 즉시 전체화면 전환 + 위·아래 스와이프
   let tActive = false;
   let tStartX = 0, tStartY = 0, tLastX = 0, tLastY = 0;
   let lastTapAt = 0;
@@ -1297,9 +1299,18 @@
 
   document.addEventListener('touchstart', (e) => {
     if (!e.touches || e.touches.length !== 1 || isInteractive(e.target)) return;
+    const x = e.touches[0].clientX;
+    const y = e.touches[0].clientY;
+    const nowMs = Date.now();
+    if (stageWrap && stageWrap.contains(e.target) && nowMs - lastTapAt <= 350 && Math.hypot(x - lastTapX, y - lastTapY) <= 56) {
+      lastTapAt = 0;
+      tActive = false;
+      toggleFullscreen();
+      return;
+    }
     tActive = true;
-    tStartX = tLastX = e.touches[0].clientX;
-    tStartY = tLastY = e.touches[0].clientY;
+    tStartX = tLastX = x;
+    tStartY = tLastY = y;
   }, { passive: true });
 
   document.addEventListener('touchmove', (e) => {
@@ -1319,17 +1330,10 @@
       triggerSwipe(dx, dy);
       return;
     }
-    // 움직임이 작은 탭(20px 이하)이 시계 영역에서 320ms 안에 2번 연속이면 전체화면 전환
-    if (e && e.type === 'touchend' && Math.hypot(dx, dy) <= 20 && stageWrap && stageWrap.contains(e.target)) {
-      const nowMs = Date.now();
-      if (nowMs - lastTapAt <= 320 && Math.hypot(tLastX - lastTapX, tLastY - lastTapY) <= 48) {
-        lastTapAt = 0;
-        toggleFullscreen();
-      } else {
-        lastTapAt = nowMs;
-        lastTapX = tLastX;
-        lastTapY = tLastY;
-      }
+    if (e && e.type === 'touchend' && Math.hypot(dx, dy) <= 22 && stageWrap && stageWrap.contains(e.target)) {
+      lastTapAt = Date.now();
+      lastTapX = tLastX;
+      lastTapY = tLastY;
     }
   }
   document.addEventListener('touchend', finishTouch, { passive: true });
