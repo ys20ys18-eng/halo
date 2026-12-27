@@ -1,68 +1,1270 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Halo</title>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZENITH Halo v2 — 시계 16종 테마</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --font-sans: 'Inter', -apple-system, 'Noto Sans KR', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --app-bg: #0A0B0D;
+    --app-ink: #FFFFFF;
+    --app-muted: rgba(255, 255, 255, 0.65);
+    --app-border: rgba(255, 255, 255, 0.14);
+    --app-surface: rgba(255, 255, 255, 0.08);
+    --accent: #0052FF;
+  }
+
+  body.is-light {
+    --app-muted: rgba(0, 0, 0, 0.62);
+    --app-border: rgba(0, 0, 0, 0.14);
+    --app-surface: rgba(0, 0, 0, 0.05);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    font-family: var(--font-sans);
+    background: var(--app-bg);
+    color: var(--app-ink);
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: none;
+    transition: background-color 0.28s ease, color 0.28s ease;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .num-tab { font-variant-numeric: tabular-nums; }
+
+  .app {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 16px 18px 18px;
+    gap: 14px;
+  }
+
+  /* ===== Top Toolbar ===== */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    z-index: 10;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .brand-mark {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .theme-select {
+    appearance: none;
+    background: var(--app-surface);
+    color: var(--app-ink);
+    border: 1px solid var(--app-border);
+    border-radius: 9999px;
+    padding: 6px 12px;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+  }
+
+  body.is-light .theme-select option { background: #FFFFFF; color: #111111; }
+  body:not(.is-light) .theme-select option { background: #14161A; color: #FFFFFF; }
+
+  .btn {
+    appearance: none;
+    background: var(--app-surface);
+    color: var(--app-ink);
+    border: 1px solid var(--app-border);
+    border-radius: 9999px;
+    padding: 6px 12px;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+  }
+
+  .btn:hover { opacity: 0.88; }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary {
+    background: var(--accent);
+    color: #FFFFFF;
+    border-color: transparent;
+  }
+  body.theme-kakao .btn-primary { color: #000000; }
+  body.theme-x .btn-primary { color: #000000; }
+
+  /* Quick color dots */
+  .dot-strip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    border-radius: 9999px;
+    border: 1px solid var(--app-border);
+    background: var(--app-surface);
+  }
+  .t-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(128, 128, 128, 0.35);
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.14s ease, box-shadow 0.14s ease;
+  }
+  .t-dot:hover { transform: scale(1.18); }
+  .t-dot.active {
+    transform: scale(1.22);
+    box-shadow: 0 0 0 2px var(--app-bg), 0 0 0 3.5px var(--app-ink);
+  }
+
+  /* ===== Main Stage ===== */
+  .stage-wrap {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 0;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .clock-panel {
+    display: none;
+    width: min(100%, 920px);
+    height: 100%;
+    max-height: 540px;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+  .clock-panel.active { display: flex; }
+  .clock-panel.anim-up { animation: haloSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
+  .clock-panel.anim-down { animation: haloSlideDown 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
+  @keyframes haloSlideUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes haloSlideDown {
+    from { opacity: 0; transform: translateY(-28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== Bottom Dock ===== */
+  .dock {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    z-index: 10;
+    padding-top: 8px;
+    border-top: 1px solid var(--app-border);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .focus-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .focus-badge {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 9999px;
+    background: var(--app-surface);
+    border: 1px solid var(--app-border);
+  }
+
+  .shortcuts {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ===== Fullscreen State ===== */
+  .fs-exit {
+    position: fixed;
+    top: 18px;
+    right: 20px;
+    z-index: 999;
+    display: none;
+    appearance: none;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    background: rgba(0, 0, 0, 0.68);
+    color: #FFFFFF;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 9999px;
+    cursor: pointer;
+  }
+  body.is-light .fs-exit {
+    background: rgba(0, 0, 0, 0.82);
+    border-color: rgba(0, 0, 0, 0.85);
+  }
+  body.is-fullscreen .topbar,
+  body.is-fullscreen .dock {
+    display: none;
+  }
+  body.is-fullscreen .fs-exit {
+    display: inline-flex;
+  }
+  body.is-fullscreen .app {
+    padding: clamp(20px, 4vw, 48px);
+  }
+  body.is-fullscreen .clock-panel {
+    width: min(94vw, 1080px);
+    max-height: min(76vh, 660px);
+    height: auto;
+    min-height: min(58vh, 460px);
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 66px;
+    left: 50%;
+    transform: translateX(-50%) translateY(14px);
+    background: #14161A;
+    color: #FFFFFF;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 8px 16px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 1000;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* =========================================================
+     THEME 01: KAKAO (Yellow / Light)
+     ========================================================= */
+  .c-kakao {
+    background: #FFFFFF;
+    color: #000000;
+    border: 1px solid #EBEBEB;
+    border-radius: 26px;
+    padding: clamp(24px, 4vw, 44px);
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.06);
+  }
+  .c-kakao .kk-top { display: flex; justify-content: space-between; align-items: center; }
+  .c-kakao .kk-chip { background: #FFE500; color: #000000; font-size: 12px; font-weight: 800; padding: 6px 14px; border-radius: 9999px; }
+  .c-kakao .kk-date { font-size: 14px; font-weight: 600; color: #555555; }
+  .c-kakao .kk-bubble {
+    margin: 22px 0;
+    background: #FFE500;
+    color: #000000;
+    border-radius: 28px 28px 28px 6px;
+    padding: clamp(24px, 4vw, 42px);
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 8px 22px rgba(255, 229, 0, 0.34);
+  }
+  .c-kakao .kk-hm { font-size: clamp(58px, 12vw, 132px); font-weight: 900; line-height: 0.94; letter-spacing: -0.05em; }
+  .c-kakao .kk-sec { font-family: var(--font-mono); font-size: clamp(18px, 2.8vw, 30px); font-weight: 700; opacity: 0.78; }
+  .c-kakao .kk-foot { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; color: #4A4A4A; }
+  .c-kakao .kk-pill { background: #F3F3F3; color: #191919; padding: 6px 14px; border-radius: 9999px; }
+
+  /* =========================================================
+     THEME 02: DELIVEROO (Teal / Light)
+     ========================================================= */
+  .c-deliveroo {
+    background: #FFFFFF;
+    color: #003733;
+    border: 1px solid #D3EAE8;
+    border-radius: 8px;
+    padding: clamp(24px, 4vw, 44px);
+    box-shadow: 0 12px 30px rgba(0, 204, 188, 0.08);
+  }
+  .c-deliveroo .dv-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; color: #007A70; }
+  .c-deliveroo .dv-center { text-align: center; margin: 18px 0; }
+  .c-deliveroo .dv-time {
+    display: inline-block;
+    font-size: clamp(52px, 10.5vw, 124px);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: #003733;
+    transform: skewX(-6deg);
+  }
+  .c-deliveroo .dv-bar-wrap { margin: 12px 0; }
+  .c-deliveroo .dv-bar { width: 100%; height: 10px; background: #E6FAF8; border-radius: 9999px; overflow: hidden; }
+  .c-deliveroo .dv-fill { height: 100%; background: #00CCBC; transition: width 0.25s linear; }
+  .c-deliveroo .dv-foot { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #3D5E5B; font-weight: 600; }
+  .c-deliveroo .dv-badge { background: #00CCBC; color: #003733; font-weight: 800; padding: 5px 14px; border-radius: 6px; }
+
+  /* =========================================================
+     THEME 03: ABLY (Pink / Light)
+     ========================================================= */
+  .c-ably {
+    background: #FFFFFF;
+    color: #1F1F1F;
+    border: 1px solid #F2D7DC;
+    border-radius: 12px;
+    padding: clamp(24px, 4vw, 44px);
+  }
+  .c-ably .ab-top { display: flex; justify-content: space-between; align-items: center; }
+  .c-ably .ab-live { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 800; color: #FF5160; letter-spacing: 0.08em; }
+  .c-ably .ab-dot { width: 9px; height: 9px; border-radius: 50%; background: #FF5160; animation: pulse 1.4s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.82); } }
+  .c-ably .ab-date { font-size: 13px; color: #757575; font-weight: 600; }
+  .c-ably .ab-main { margin: 20px 0; border-left: 5px solid #FF5160; padding-left: clamp(16px, 3vw, 28px); }
+  .c-ably .ab-hm { font-size: clamp(58px, 12vw, 132px); font-weight: 900; line-height: 0.94; letter-spacing: -0.04em; color: #1F1F1F; }
+  .c-ably .ab-sub { margin-top: 8px; font-family: var(--font-mono); font-size: clamp(16px, 2.4vw, 24px); color: #FF5160; font-weight: 700; }
+  .c-ably .ab-foot { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #666666; }
+  .c-ably .ab-chip { background: #FFEFF2; color: #D92B3D; font-weight: 700; padding: 6px 14px; border-radius: 9999px; }
+
+  /* =========================================================
+     THEME 04: MUJI (Beige / Light)
+     ========================================================= */
+  .c-muji {
+    background: #F5F2EA;
+    color: #231F20;
+    border: 1px solid #D9D1BF;
+    border-radius: 0;
+    padding: clamp(26px, 4.5vw, 48px);
+  }
+  .c-muji .mj-top { display: flex; justify-content: space-between; font-size: 12px; letter-spacing: 0.14em; color: #6E5A3D; font-weight: 700; border-bottom: 1px solid #D9D1BF; padding-bottom: 12px; }
+  .c-muji .mj-center { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 24px 0; }
+  .c-muji .mj-time { font-size: clamp(44px, 9vw, 108px); font-weight: 300; letter-spacing: 0.08em; color: #231F20; line-height: 1; }
+  .c-muji .mj-date { margin-top: 14px; font-size: 14px; color: #6E5A3D; letter-spacing: 0.08em; }
+  .c-muji .mj-foot { display: flex; justify-content: space-between; font-size: 12px; color: #6E5A3D; border-top: 1px solid #D9D1BF; padding-top: 12px; letter-spacing: 0.06em; }
+
+  /* =========================================================
+     THEME 05: MARKET KURLY (Purple / Light)
+     ========================================================= */
+  .c-kurly {
+    background: #FFFFFF;
+    color: #191919;
+    border: 1px solid #E5D4EC;
+    border-radius: 12px;
+    padding: clamp(22px, 3.8vw, 40px);
+  }
+  .c-kurly .ku-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #5F0080; font-weight: 800; }
+  .c-kurly .ku-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 18px 0; flex: 1; }
+  .c-kurly .ku-card { background: #FBF7FC; border: 1px solid #EADCF0; border-radius: 10px; padding: clamp(14px, 2.5vw, 26px); display: flex; flex-direction: column; justify-content: center; }
+  .c-kurly .ku-card.main { background: #5F0080; color: #FFFFFF; border-color: #5F0080; }
+  .c-kurly .ku-k { font-size: 11px; font-weight: 700; opacity: 0.72; letter-spacing: 0.08em; text-transform: uppercase; }
+  .c-kurly .ku-hm { font-size: clamp(44px, 8vw, 88px); font-weight: 800; line-height: 1; letter-spacing: -0.04em; margin-top: 6px; }
+  .c-kurly .ku-val { font-size: clamp(22px, 3.5vw, 40px); font-weight: 700; color: #5F0080; margin-top: 6px; }
+  .c-kurly .ku-foot { display: flex; justify-content: space-between; font-size: 12px; color: #6B6B6B; }
+
+  /* =========================================================
+     THEME 06: SPOTIFY (Green / Dark)
+     ========================================================= */
+  .c-spotify {
+    background: linear-gradient(160deg, #16301E 0%, #090909 48%, #000000 100%);
+    color: #FFFFFF;
+    border: 1px solid #282828;
+    border-radius: 18px;
+    padding: clamp(24px, 4vw, 44px);
+  }
+  .c-spotify .sp-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #B3B3B3; }
+  .c-spotify .sp-now { color: #1ED760; font-weight: 800; letter-spacing: 0.04em; }
+  .c-spotify .sp-main { margin: 20px 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .c-spotify .sp-hm { font-size: clamp(58px, 12vw, 134px); font-weight: 800; line-height: 0.94; letter-spacing: -0.04em; }
+  .c-spotify .sp-play { width: clamp(48px, 7vw, 68px); height: clamp(48px, 7vw, 68px); border-radius: 50%; background: #1ED760; color: #000000; display: grid; place-items: center; font-size: clamp(18px, 2.5vw, 26px); font-weight: 900; flex-shrink: 0; border: 0; cursor: pointer; }
+  .c-spotify .sp-bar { width: 100%; height: 6px; background: #404040; border-radius: 9999px; overflow: hidden; }
+  .c-spotify .sp-fill { height: 100%; background: #1ED760; transition: width 0.25s linear; }
+  .c-spotify .sp-meta { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 12px; color: #B3B3B3; margin-top: 8px; }
+  .c-spotify .sp-foot { display: flex; justify-content: space-between; font-size: 13px; color: #C2C2C2; margin-top: 12px; }
+
+  /* =========================================================
+     THEME 07: COINBASE (Blue / Dark)
+     ========================================================= */
+  .c-coinbase {
+    background: radial-gradient(circle at 30% 45%, rgba(0, 82, 255, 0.24), transparent 58%), #0A0B0D;
+    color: #FFFFFF;
+    border: 1px solid #1E2025;
+    border-radius: 14px;
+    padding: clamp(24px, 4vw, 44px);
+    box-shadow: 0 18px 44px rgba(0, 82, 255, 0.16);
+  }
+  .c-coinbase .cb-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #8590A4; }
+  .c-coinbase .cb-brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: #FFFFFF; }
+  .c-coinbase .cb-dot { width: 9px; height: 9px; border-radius: 50%; background: #05B16C; box-shadow: 0 0 8px rgba(5, 177, 108, 0.78); }
+  .c-coinbase .cb-main { display: flex; align-items: center; justify-content: space-between; gap: clamp(18px, 4vw, 44px); margin: 16px 0; flex: 1; }
+  .c-coinbase .cb-ring-wrap { position: relative; width: clamp(160px, 34vh, 300px); height: clamp(160px, 34vh, 300px); flex-shrink: 0; display: grid; place-items: center; }
+  .c-coinbase .cb-ring-svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+  .c-coinbase .cb-ring-track { fill: none; stroke: #1E2025; stroke-width: 6; }
+  .c-coinbase .cb-ring-prog { fill: none; stroke: #0052FF; stroke-width: 6; stroke-linecap: round; filter: drop-shadow(0 0 8px rgba(30, 104, 255, 0.78)); transition: stroke-dashoffset 0.35s linear; }
+  .c-coinbase .cb-ring-inner { text-align: center; line-height: 1.04; }
+  .c-coinbase .cb-hm { font-size: clamp(34px, 7vw, 76px); font-weight: 700; letter-spacing: -0.03em; }
+  .c-coinbase .cb-ss-sub { font-family: var(--font-mono); font-size: clamp(14px, 2.2vw, 24px); font-weight: 600; color: #4081FF; margin-top: 6px; }
+  .c-coinbase .cb-side { display: flex; flex-direction: column; gap: 12px; align-items: flex-end; text-align: right; flex: 1; }
+  .c-coinbase .cb-date { font-size: clamp(14px, 2vw, 20px); color: #E2E6EE; font-weight: 600; }
+  .c-coinbase .cb-tz { font-family: var(--font-mono); font-size: 12px; color: #8590A4; background: #15171C; border: 1px solid #1E2025; border-radius: 9999px; padding: 4px 12px; }
+  .c-coinbase .cb-timer { font-size: 13px; font-weight: 700; color: #FFFFFF; background: #0052FF; border-radius: 9999px; padding: 7px 16px; box-shadow: 0 4px 16px rgba(0, 82, 255, 0.42); }
+  .c-coinbase .cb-foot { display: flex; justify-content: space-between; font-size: 12px; color: #8590A4; border-top: 1px solid #1E2025; padding-top: 12px; }
+
+  /* =========================================================
+     THEME 08: NETFLIX (Red / Dark)
+     ========================================================= */
+  .c-netflix {
+    background: radial-gradient(ellipse at 18% 95%, rgba(229, 9, 20, 0.25), transparent 55%), #141414;
+    color: #FFFFFF;
+    border: 1px solid #333333;
+    border-radius: 4px;
+    padding: clamp(24px, 4vw, 44px);
+  }
+  .c-netflix .nf-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #B3B3B3; }
+  .c-netflix .nf-mark { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; letter-spacing: 0.08em; color: #FFFFFF; }
+  .c-netflix .nf-n { color: #E50914; font-weight: 900; font-size: 20px; line-height: 1; }
+  .c-netflix .nf-hero { display: flex; align-items: baseline; justify-content: center; gap: 6px; margin: 22px 0; flex: 1; align-self: center; }
+  .c-netflix .nf-hm { font-size: clamp(58px, 12.5vw, 144px); font-weight: 800; line-height: 1; letter-spacing: -0.03em; text-shadow: 0 4px 32px rgba(229, 9, 20, 0.34); }
+  .c-netflix .nf-sec { font-size: clamp(28px, 5.8vw, 68px); font-weight: 700; color: #E50914; letter-spacing: -0.02em; }
+  .c-netflix .nf-track { position: relative; width: 100%; height: 5px; background: #2F2F2F; border-radius: 2px; }
+  .c-netflix .nf-fill { position: relative; height: 100%; background: #E50914; border-radius: 2px; transition: width 0.25s linear; }
+  .c-netflix .nf-fill::after { content: ""; position: absolute; right: -6px; top: 50%; width: 12px; height: 12px; border-radius: 50%; background: #E50914; transform: translateY(-50%); box-shadow: 0 0 10px rgba(229, 9, 20, 0.85); }
+  .c-netflix .nf-timecode { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 12px; color: #808080; margin-top: 8px; }
+  .c-netflix .nf-foot { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #B3B3B3; margin-top: 10px; }
+  .c-netflix .nf-play { display: inline-flex; align-items: center; gap: 6px; background: #FFFFFF; color: #141414; font-weight: 700; padding: 6px 14px; border-radius: 3px; }
+
+  /* =========================================================
+     THEME 09: STRAVA (Orange / Dark)
+     ========================================================= */
+  .c-strava {
+    background: #101010;
+    color: #FFFFFF;
+    border: 1px solid #2A2A2A;
+    border-top: 4px solid #FC5200;
+    border-radius: 4px;
+    padding: clamp(24px, 4vw, 42px);
+  }
+  .c-strava .st-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #8A8A8A; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; }
+  .c-strava .st-live { background: #FC5200; color: #FFFFFF; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 2px; }
+  .c-strava .st-hero { display: flex; align-items: baseline; justify-content: space-between; margin: 18px 0; gap: 12px; }
+  .c-strava .st-hm { font-size: clamp(58px, 12vw, 138px); font-weight: 800; line-height: 0.94; letter-spacing: -0.03em; }
+  .c-strava .st-sec-big { font-size: clamp(26px, 5vw, 58px); font-weight: 700; color: #FC5200; line-height: 1; }
+  .c-strava .st-pace { width: 100%; height: 6px; background: #242428; border-radius: 2px; overflow: hidden; margin-bottom: 16px; }
+  .c-strava .st-pace-fill { height: 100%; background: linear-gradient(90deg, #FC5200, #FE7321); transition: width 0.25s linear; }
+  .c-strava .st-grid { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid #2A2A2A; background: #1A1A1A; border-radius: 4px; }
+  .c-strava .st-cell { padding: clamp(10px, 2vw, 18px); border-right: 1px solid #2A2A2A; }
+  .c-strava .st-cell:last-child { border-right: 0; }
+  .c-strava .st-k { font-size: 11px; font-weight: 700; color: #8A8A8A; letter-spacing: 0.06em; text-transform: uppercase; }
+  .c-strava .st-v { font-size: clamp(16px, 2.6vw, 28px); font-weight: 700; color: #FFFFFF; margin-top: 4px; }
+  .c-strava .st-v.accent { color: #FE7321; }
+
+  /* =========================================================
+     THEME 10: X (Black / Dark)
+     ========================================================= */
+  .c-x {
+    background: #000000;
+    color: #E7E9EA;
+    border: 1px solid #2F3336;
+    border-radius: 8px;
+    padding: clamp(24px, 4vw, 44px);
+  }
+  .c-x .xx-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #8B98A5; }
+  .c-x .xx-logo { font-weight: 900; font-size: 18px; color: #FFFFFF; }
+  .c-x .xx-flaps { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(10px, 2vw, 18px); margin: 22px 0; flex: 1; align-items: center; }
+  .c-x .xx-tile { position: relative; background: #16181C; border: 1px solid #2F3336; border-radius: 8px; padding: clamp(22px, 4vw, 48px) 8px; text-align: center; font-size: clamp(44px, 9.5vw, 114px); font-weight: 800; color: #E7E9EA; line-height: 1; }
+  .c-x .xx-tile::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0, 0, 0, 0.85); }
+  .c-x .xx-lbl { display: block; font-size: 12px; font-weight: 600; color: #8B98A5; margin-top: 10px; font-family: var(--font-mono); }
+  .c-x .xx-foot { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #8B98A5; border-top: 1px solid #2F3336; padding-top: 12px; }
+  .c-x .xx-pill { background: #E7E9EA; color: #000000; font-weight: 800; padding: 4px 14px; border-radius: 9999px; }
+
+  /* =========================================================
+     THEME 11: ANALOG CLASSIC (Gold / Dark)
+     ========================================================= */
+  .c-analog {
+    background: radial-gradient(circle at 50% 42%, #1D2230 0%, #0C0E14 78%);
+    color: #F8FAFC;
+    border: 1px solid #2A3142;
+    border-radius: 24px;
+    padding: clamp(20px, 3.6vw, 38px);
+  }
+  .c-analog .an-top, .c-analog .an-foot { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #94A3B8; letter-spacing: 0.08em; }
+  .c-analog .an-center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+  .c-analog .an-svg { width: clamp(190px, 38vh, 300px); height: clamp(190px, 38vh, 300px); filter: drop-shadow(0 10px 26px rgba(0, 0, 0, 0.45)); }
+  .c-analog .an-digital { font-family: var(--font-mono); font-size: 14px; color: #F5C451; font-weight: 700; letter-spacing: 0.1em; }
+
+  /* =========================================================
+     THEME 12: RETRO FLIP (Amber / Dark)
+     ========================================================= */
+  .c-flip {
+    background: #141414;
+    color: #F5F5F4;
+    border: 1px solid #2C2C2A;
+    border-radius: 18px;
+    padding: clamp(22px, 4vw, 42px);
+  }
+  .c-flip .fl-top, .c-flip .fl-foot { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #A8A29E; }
+  .c-flip .fl-board { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 2.5vw, 24px); align-items: center; margin: 16px 0; }
+  .c-flip .fl-card {
+    position: relative;
+    background: linear-gradient(180deg, #27272A 0%, #1C1C1F 49%, #141416 51%, #202024 100%);
+    border: 1px solid #3F3F46;
+    border-radius: 16px;
+    padding: clamp(28px, 6vw, 56px) 12px;
+    text-align: center;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+  }
+  .c-flip .fl-card::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: #09090B; }
+  .c-flip .fl-num { font-size: clamp(64px, 14vw, 152px); font-weight: 900; line-height: 0.92; letter-spacing: -0.04em; color: #FAFAF9; }
+  .c-flip .fl-ampm { position: absolute; top: 12px; left: 16px; font-size: 12px; font-weight: 800; color: #F59E0B; }
+  .c-flip .fl-sec { position: absolute; bottom: 12px; right: 16px; font-family: var(--font-mono); font-size: 14px; font-weight: 700; color: #F59E0B; }
+
+  /* =========================================================
+     THEME 13: NEON CYBER (Cyan / Dark)
+     ========================================================= */
+  .c-neon {
+    background: radial-gradient(circle at 20% 20%, rgba(0, 245, 212, 0.16), transparent 50%), radial-gradient(circle at 80% 85%, rgba(255, 0, 168, 0.18), transparent 52%), #070812;
+    color: #00F5D4;
+    border: 1px solid rgba(0, 245, 212, 0.38);
+    border-radius: 18px;
+    padding: clamp(24px, 4vw, 44px);
+    box-shadow: inset 0 0 36px rgba(0, 245, 212, 0.08);
+  }
+  .c-neon .ne-top, .c-neon .ne-foot { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 12px; color: #9BECE2; }
+  .c-neon .ne-center { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+  .c-neon .ne-hm {
+    font-family: var(--font-mono);
+    font-size: clamp(58px, 12.5vw, 138px);
+    font-weight: 700;
+    line-height: 1;
+    color: #00F5D4;
+    text-shadow: 0 0 14px rgba(0, 245, 212, 0.8), 0 0 38px rgba(0, 245, 212, 0.35);
+  }
+  .c-neon .ne-sub { margin-top: 10px; font-family: var(--font-mono); font-size: clamp(16px, 2.5vw, 24px); color: #FF4DC4; text-shadow: 0 0 12px rgba(255, 77, 196, 0.7); }
+
+  /* =========================================================
+     THEME 14: STANDBY BOLD (Coral / Dark)
+     ========================================================= */
+  .c-standby {
+    background: #000000;
+    color: #FF6B57;
+    border: 1px solid #222222;
+    border-radius: 30px;
+    padding: clamp(22px, 4vw, 40px);
+  }
+  .c-standby .sb-top, .c-standby .sb-foot { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #9CA3AF; font-weight: 600; }
+  .c-standby .sb-stack { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 0.84; }
+  .c-standby .sb-hh { font-size: clamp(82px, 18vh, 172px); font-weight: 900; letter-spacing: -0.05em; color: #FFFFFF; }
+  .c-standby .sb-mm { font-size: clamp(82px, 18vh, 172px); font-weight: 900; letter-spacing: -0.05em; color: #FF6B57; }
+
+  /* =========================================================
+     THEME 15: EDITORIAL SERIF (Ink / Light)
+     ========================================================= */
+  .c-editorial {
+    background: #FAF7F2;
+    color: #181512;
+    border: 1px solid #DFD7C8;
+    border-radius: 4px;
+    padding: clamp(24px, 4.2vw, 46px);
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+  .c-editorial .ed-top, .c-editorial .ed-foot { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6B5E4E; border-bottom: 1px solid #DFD7C8; padding-bottom: 10px; }
+  .c-editorial .ed-foot { border-bottom: 0; border-top: 1px solid #DFD7C8; padding-bottom: 0; padding-top: 10px; }
+  .c-editorial .ed-center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .c-editorial .ed-hm { font-size: clamp(64px, 13vw, 148px); font-weight: 400; font-style: italic; line-height: 0.95; letter-spacing: -0.03em; color: #181512; }
+  .c-editorial .ed-date { margin-top: 14px; font-family: var(--font-sans); font-size: 14px; color: #7C6A54; }
+
+  /* =========================================================
+     THEME 16: MATRIX TERMINAL (Phosphor Green / Dark)
+     ========================================================= */
+  .c-terminal {
+    background: repeating-linear-gradient(180deg, rgba(34, 197, 94, 0.04) 0px, rgba(34, 197, 94, 0.04) 2px, transparent 2px, transparent 4px), #040B06;
+    color: #4ADE80;
+    border: 1px solid #14532D;
+    border-radius: 10px;
+    padding: clamp(22px, 4vw, 40px);
+    font-family: var(--font-mono);
+  }
+  .c-terminal .tm-top, .c-terminal .tm-foot { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #22C55E; }
+  .c-terminal .tm-center { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+  .c-terminal .tm-prompt { font-size: 13px; color: #86EFAC; opacity: 0.85; }
+  .c-terminal .tm-hms { font-size: clamp(46px, 10vw, 114px); font-weight: 700; line-height: 1; text-shadow: 0 0 12px rgba(74, 222, 128, 0.55); }
+  .c-terminal .tm-bar { width: 100%; height: 8px; border: 1px solid #166534; background: #052E16; }
+  .c-terminal .tm-fill { height: 100%; background: #4ADE80; transition: width 0.25s linear; }
+
+  /* Responsive compact portrait window (Halo.bat 410x820 & mobile) */
+  @media (max-width: 560px) {
+    .app { padding: 12px 12px 14px; gap: 10px; }
+    .dot-strip { display: none; }
+    .clock-panel { max-height: 100%; padding: 18px 16px !important; }
+    .c-kakao .kk-bubble { padding: 18px 12px; margin: 12px 0; }
+    .c-kakao .kk-hm { font-size: clamp(44px, 14vw, 72px); }
+    .c-deliveroo .dv-time { font-size: clamp(34px, 10.5vw, 56px); }
+    .c-ably .ab-hm { font-size: clamp(46px, 14vw, 72px); }
+    .c-muji .mj-time { font-size: clamp(28px, 8.6vw, 46px); letter-spacing: 0.04em; }
+    .c-kurly .ku-grid { gap: 8px; margin: 12px 0; }
+    .c-kurly .ku-hm { font-size: clamp(36px, 11vw, 56px); }
+    .c-spotify .sp-hm { font-size: clamp(46px, 14vw, 72px); }
+    .c-coinbase .cb-main { flex-direction: column; justify-content: center; text-align: center; gap: 14px; margin: 10px 0; }
+    .c-coinbase .cb-ring-wrap { width: min(56vw, 220px); height: min(56vw, 220px); }
+    .c-coinbase .cb-hm { font-size: clamp(28px, 9vw, 44px); }
+    .c-coinbase .cb-side { align-items: center; text-align: center; gap: 8px; }
+    .c-netflix .nf-hm { font-size: clamp(42px, 13vw, 68px); }
+    .c-netflix .nf-sec { font-size: clamp(22px, 7vw, 36px); }
+    .c-strava .st-hm { font-size: clamp(44px, 13.5vw, 72px); }
+    .c-strava .st-sec-big { font-size: clamp(22px, 7vw, 36px); }
+    .c-strava .st-cell { padding: 10px 8px; }
+    .c-strava .st-v { font-size: 15px; }
+    .c-x .xx-flaps { gap: 8px; margin: 12px 0; }
+    .c-x .xx-tile { padding: 20px 4px; font-size: clamp(32px, 10vw, 52px); }
+    .c-analog .an-svg { width: min(62vw, 230px); height: min(62vw, 230px); }
+    .c-flip .fl-board { gap: 10px; margin: 10px 0; }
+    .c-flip .fl-card { padding: 26px 6px; }
+    .c-flip .fl-num { font-size: clamp(46px, 14vw, 76px); }
+    .c-neon .ne-hm { font-size: clamp(44px, 14vw, 72px); }
+    .c-neon .ne-sub { font-size: 14px; }
+    .c-standby .sb-hh, .c-standby .sb-mm { font-size: clamp(64px, 16vh, 118px); }
+    .c-editorial .ed-hm { font-size: clamp(50px, 15vw, 80px); }
+    .c-terminal .tm-hms { font-size: clamp(30px, 9.5vw, 52px); }
+  }
+</style>
 <link rel="manifest" href="manifest.webmanifest?v=11">
-<meta name="theme-color" content="#f4f7f6">
 <link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css">
-</head><body>
-<div class="ui">
-  <div class="bar fade">
-    <div class="seg glass" role="group" aria-label="시계 종류"><button id="bA" aria-pressed="true">아날로그</button><button id="bD" aria-pressed="false">디지털</button></div>
-    <div class="seg glass" role="group" aria-label="화면 방향"><button id="bP" aria-pressed="true">세로</button><button id="bL" aria-pressed="false">가로</button></div>
-    <div class="dots glass" role="group" aria-label="디자인 테마">
-      <button data-t="mint" title="민트" aria-label="민트 테마" aria-pressed="true" style="background:#9fd8c5"></button>
-      <button data-t="peach" title="피치" aria-label="피치 테마" aria-pressed="false" style="background:#f6b896"></button>
-      <button data-t="sky" title="스카이" aria-label="스카이 테마" aria-pressed="false" style="background:#a9cfee"></button>
-      <button data-t="purple" title="퍼플" aria-label="퍼플 테마" aria-pressed="false" style="background:linear-gradient(135deg,#4a4fa3,#b14f93,#f6a37c)"></button>
-      <button data-t="yellow" title="옐로우" aria-label="옐로우 테마" aria-pressed="false" style="background:#FFE500"></button>
-      <button data-t="teal" title="틸" aria-label="틸 테마" aria-pressed="false" style="background:#00CCBC"></button>
-      <button data-t="pink" title="핑크" aria-label="핑크 테마" aria-pressed="false" style="background:#FF5160"></button>
-      <button data-t="beige" title="베이지" aria-label="베이지 테마" aria-pressed="false" style="background:#D9CDB4"></button>
-      <button data-t="violet" title="바이올렛" aria-label="바이올렛 테마" aria-pressed="false" style="background:#5F0080"></button>
-      <button data-t="green" title="그린" aria-label="그린 테마" aria-pressed="false" style="background:#1ED760"></button>
-      <button data-t="blue" title="블루" aria-label="블루 테마" aria-pressed="false" style="background:#0052FF"></button>
-      <button data-t="red" title="레드" aria-label="레드 테마" aria-pressed="false" style="background:#E50914"></button>
-      <button data-t="orange" title="오렌지" aria-label="오렌지 테마" aria-pressed="false" style="background:#FC5200"></button>
-      <button data-t="black" title="블랙" aria-label="블랙 테마" aria-pressed="false" style="background:#16181C"></button>
-    </div>
+</head>
+<body class="theme-coinbase">
+  <button type="button" class="fs-exit" id="fs-exit-btn">✕ 닫기 (ESC)</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-mark"><span class="brand-dot"></span><span>ZENITH Halo v2</span></div>
+      <div class="controls">
+        <div class="dot-strip" id="dot-strip" aria-label="테마 빠른 선택"></div>
+        <select class="theme-select" id="theme-select" aria-label="시계 테마 선택">
+          <option value="kakao">01 · Kakao (옐로우 · Light)</option>
+          <option value="deliveroo">02 · Deliveroo (틸 · Light)</option>
+          <option value="ably">03 · ABLY (핑크 · Light)</option>
+          <option value="muji">04 · MUJI (베이지 · Light)</option>
+          <option value="kurly">05 · Market Kurly (퍼플 · Light)</option>
+          <option value="spotify">06 · Spotify (그린 · Dark)</option>
+          <option value="coinbase" selected>07 · Coinbase (블루 · Dark)</option>
+          <option value="netflix">08 · Netflix (레드 · Dark)</option>
+          <option value="strava">09 · Strava (오렌지 · Dark)</option>
+          <option value="x">10 · X (블랙 · Dark)</option>
+          <option value="analog">11 · Analog Classic (아날로그 · Dark)</option>
+          <option value="flip">12 · Retro Flip (플립 시계 · Dark)</option>
+          <option value="neon">13 · Neon Cyber (네온 · Dark)</option>
+          <option value="standby">14 · StandBy Bold (스탠바이 · Dark)</option>
+          <option value="editorial">15 · Editorial Serif (세리프 · Light)</option>
+          <option value="terminal">16 · Matrix Terminal (그린 터미널 · Dark)</option>
+        </select>
+        <button type="button" class="btn btn-primary" id="fs-enter-btn" title="Enter 키로도 전환 가능">⛶ 전체화면</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <!-- 01. KAKAO -->
+      <section class="clock-panel c-kakao" data-theme="kakao">
+        <div class="kk-top"><span class="kk-chip">HALO TALK</span><span class="kk-date js-date-kr">----.--.-- ---</span></div>
+        <div class="kk-bubble num-tab"><span class="kk-hm js-hm">--:--</span><span class="kk-sec">:<span class="js-ss">--</span></span></div>
+        <div class="kk-foot"><span>Kakao · 옐로우/골드</span><span class="kk-pill num-tab js-focus-label">집중 25:00</span></div>
+      </section>
+
+      <!-- 02. DELIVEROO -->
+      <section class="clock-panel c-deliveroo" data-theme="deliveroo">
+        <div class="dv-top"><span>HALO EXPRESS</span><span class="js-date-en">----.--.-- · ---</span></div>
+        <div class="dv-center"><span class="dv-time num-tab js-hms">--:--:--</span></div>
+        <div class="dv-bar-wrap"><div class="dv-bar"><div class="dv-fill js-sec-bar" style="width:0%"></div></div></div>
+        <div class="dv-foot"><span>Deliveroo · 틸/청록</span><span class="dv-badge num-tab js-focus-label">집중 25:00</span></div>
+      </section>
+
+      <!-- 03. ABLY -->
+      <section class="clock-panel c-ably" data-theme="ably">
+        <div class="ab-top"><span class="ab-live"><span class="ab-dot"></span>LIVE</span><span class="ab-date js-date-kr">----.--.-- ---</span></div>
+        <div class="ab-main"><div class="ab-hm num-tab js-hm">--:--</div><div class="ab-sub num-tab">SEC :<span class="js-ss">--</span></div></div>
+        <div class="ab-foot"><span>ABLY · 핑크/코랄</span><span class="ab-chip num-tab js-focus-label">집중 25:00</span></div>
+      </section>
+
+      <!-- 04. MUJI -->
+      <section class="clock-panel c-muji" data-theme="muji">
+        <div class="mj-top"><span>HALO</span><span>SIMPLE DESK CLOCK</span></div>
+        <div class="mj-center"><div class="mj-time num-tab js-hms-spaced">-- : -- : --</div><div class="mj-date js-date-kr">----.--.-- ---</div></div>
+        <div class="mj-foot"><span>MUJI · 베이지</span><span class="num-tab js-focus-label">집중 25:00</span></div>
+      </section>
+
+      <!-- 05. MARKET KURLY -->
+      <section class="clock-panel c-kurly" data-theme="kurly">
+        <div class="ku-top"><span>HALO KURLY</span><span class="js-date-kr">----.--.-- ---</span></div>
+        <div class="ku-grid">
+          <div class="ku-card main"><div class="ku-k">HOUR</div><div class="ku-hm num-tab js-hh">--</div></div>
+          <div class="ku-card main"><div class="ku-k">MINUTE</div><div class="ku-hm num-tab js-mm">--</div></div>
+          <div class="ku-card"><div class="ku-k">SECONDS</div><div class="ku-val num-tab js-ss">--</div></div>
+          <div class="ku-card"><div class="ku-k">FOCUS</div><div class="ku-val num-tab js-focus-time">25:00</div></div>
+        </div>
+        <div class="ku-foot"><span>Market Kurly · 퍼플</span><span class="js-focus-mode-kr">집중 모드</span></div>
+      </section>
+
+      <!-- 06. SPOTIFY -->
+      <section class="clock-panel c-spotify" data-theme="spotify">
+        <div class="sp-top"><span class="sp-now">NOW PLAYING · HALO</span><span class="js-date-en">----.--.-- · ---</span></div>
+        <div class="sp-main">
+          <div class="sp-hm num-tab js-hm">--:--</div>
+          <button type="button" class="sp-play js-toggle-timer" aria-label="집중 타이머 시작/일시정지">▶</button>
+        </div>
+        <div class="sp-bar"><div class="sp-fill js-sec-bar" style="width:0%"></div></div>
+        <div class="sp-meta"><span class="js-ss-full">00:--</span><span>00:59</span></div>
+        <div class="sp-foot"><span>Spotify · 그린</span><span class="num-tab js-focus-label">집중 25:00</span></div>
+      </section>
+
+      <!-- 07. COINBASE -->
+      <section class="clock-panel c-coinbase active" data-theme="coinbase">
+        <div class="cb-top">
+          <span class="cb-brand"><span class="cb-dot"></span>HALO · LIVE</span>
+          <span class="num-tab">KST (UTC+9)</span>
+        </div>
+        <div class="cb-main">
+          <div class="cb-ring-wrap">
+            <svg class="cb-ring-svg" viewBox="0 0 160 160" aria-hidden="true">
+              <circle class="cb-ring-track" cx="80" cy="80" r="70"></circle>
+              <circle class="cb-ring-prog js-sec-ring" cx="80" cy="80" r="70" stroke-dasharray="439.82" stroke-dashoffset="439.82"></circle>
+            </svg>
+            <div class="cb-ring-inner">
+              <div class="cb-hm num-tab js-hm">--:--</div>
+              <div class="cb-ss-sub num-tab">:<span class="js-ss">--</span></div>
+            </div>
+          </div>
+          <div class="cb-side">
+            <div class="cb-date js-date-kr">----.--.-- ---</div>
+            <div class="cb-tz">SEC RING · 60S</div>
+            <div class="cb-timer num-tab js-focus-label">집중 25:00</div>
+          </div>
+        </div>
+        <div class="cb-foot"><span>Coinbase · 블루</span><span class="num-tab">PRECISION MODE</span></div>
+      </section>
+
+      <!-- 08. NETFLIX -->
+      <section class="clock-panel c-netflix" data-theme="netflix">
+        <div class="nf-top">
+          <span class="nf-mark"><span class="nf-n">N</span> HALO ORIGINAL</span>
+          <span class="js-date-en">----.--.-- · ---</span>
+        </div>
+        <div class="nf-hero num-tab">
+          <span class="nf-hm js-hm">--:--</span>
+          <span class="nf-sec">:<span class="js-ss">--</span></span>
+        </div>
+        <div>
+          <div class="nf-track"><div class="nf-fill js-sec-bar" style="width:0%"></div></div>
+          <div class="nf-timecode"><span class="js-ss-full">00:--</span><span>00:59</span></div>
+        </div>
+        <div class="nf-foot">
+          <span class="nf-play num-tab js-focus-label">▶ 집중 25:00</span>
+          <span>Netflix · 레드</span>
+        </div>
+      </section>
+
+      <!-- 09. STRAVA -->
+      <section class="clock-panel c-strava" data-theme="strava">
+        <div class="st-top">
+          <span>HALO // TELEMETRY</span>
+          <span class="st-live">LIVE</span>
+        </div>
+        <div class="st-hero num-tab">
+          <span class="st-hm js-hm">--:--</span>
+          <span class="st-sec-big">:<span class="js-ss">--</span></span>
+        </div>
+        <div class="st-pace"><div class="st-pace-fill js-sec-bar" style="width:0%"></div></div>
+        <div class="st-grid">
+          <div class="st-cell">
+            <div class="st-k">SECONDS</div>
+            <div class="st-v num-tab js-ss">--</div>
+          </div>
+          <div class="st-cell">
+            <div class="st-k">DATE</div>
+            <div class="st-v num-tab js-date-short">--.--</div>
+          </div>
+          <div class="st-cell">
+            <div class="st-k js-focus-mode-en">FOCUS</div>
+            <div class="st-v accent num-tab js-focus-time">25:00</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. X -->
+      <section class="clock-panel c-x" data-theme="x">
+        <div class="xx-top">
+          <span class="xx-logo">𝕏 HALO</span>
+          <span class="js-date-en">----.--.-- · ---</span>
+        </div>
+        <div class="xx-flaps num-tab">
+          <div class="xx-tile"><span class="js-hh">--</span><span class="xx-lbl">HH</span></div>
+          <div class="xx-tile"><span class="js-mm">--</span><span class="xx-lbl">MM</span></div>
+          <div class="xx-tile"><span class="js-ss">--</span><span class="xx-lbl">SS</span></div>
+        </div>
+        <div class="xx-foot"><span>X · 블랙/모노톤</span><span class="xx-pill num-tab js-focus-label">집중 25:00</span></div>
+      </section>
+
+      <!-- 11. ANALOG CLASSIC -->
+      <section class="clock-panel c-analog" data-theme="analog">
+        <div class="an-top"><span>HALO CHRONOGRAPH</span><span class="js-date-kr">----.--.-- ---</span></div>
+        <div class="an-center">
+          <svg class="an-svg" viewBox="0 0 200 200" aria-label="아날로그 시계">
+            <circle cx="100" cy="100" r="92" fill="#111622" stroke="#334155" stroke-width="3"></circle>
+            <g stroke="#94A3B8" stroke-linecap="round">
+              <line x1="100" y1="16" x2="100" y2="28" stroke="#F5C451" stroke-width="3.5"></line>
+              <line x1="184" y1="100" x2="172" y2="100" stroke="#F5C451" stroke-width="3.5"></line>
+              <line x1="100" y1="184" x2="100" y2="172" stroke="#F5C451" stroke-width="3.5"></line>
+              <line x1="16" y1="100" x2="28" y2="100" stroke="#F5C451" stroke-width="3.5"></line>
+              <line x1="142" y1="27" x2="137" y2="35" stroke-width="2"></line>
+              <line x1="173" y1="58" x2="165" y2="63" stroke-width="2"></line>
+              <line x1="173" y1="142" x2="165" y2="137" stroke-width="2"></line>
+              <line x1="142" y1="173" x2="137" y2="165" stroke-width="2"></line>
+              <line x1="58" y1="173" x2="63" y2="165" stroke-width="2"></line>
+              <line x1="27" y1="142" x2="35" y2="137" stroke-width="2"></line>
+              <line x1="27" y1="58" x2="35" y2="63" stroke-width="2"></line>
+              <line x1="58" y1="27" x2="63" y2="35" stroke-width="2"></line>
+            </g>
+            <line class="js-hand-h" x1="100" y1="100" x2="100" y2="52" stroke="#F8FAFC" stroke-width="6" stroke-linecap="round"></line>
+            <line class="js-hand-m" x1="100" y1="100" x2="100" y2="32" stroke="#E2E8F0" stroke-width="4" stroke-linecap="round"></line>
+            <line class="js-hand-s" x1="100" y1="114" x2="100" y2="24" stroke="#F5C451" stroke-width="2" stroke-linecap="round"></line>
+            <circle cx="100" cy="100" r="5.5" fill="#F5C451"></circle>
+          </svg>
+          <div class="an-digital num-tab js-hms">--:--:--</div>
+        </div>
+        <div class="an-foot"><span>Analog · 클래식 골드</span><span class="num-tab js-focus-label">집중 25:00</span></div>
+      </section>
+
+      <!-- 12. RETRO FLIP -->
+      <section class="clock-panel c-flip" data-theme="flip">
+        <div class="fl-top"><span>HALO FLIP DESK</span><span class="js-date-kr">----.--.-- ---</span></div>
+        <div class="fl-board num-tab">
+          <div class="fl-card"><span class="fl-ampm js-ampm">AM</span><div class="fl-num js-hh">--</div></div>
+          <div class="fl-card"><div class="fl-num js-mm">--</div><span class="fl-sec">:<span class="js-ss">--</span></span></div>
+        </div>
+        <div class="fl-foot"><span>Retro Flip · 앰버</span><span class="num-tab js-focus-label">집중 25:00</span></div>
+      </section>
+
+      <!-- 13. NEON CYBER -->
+      <section class="clock-panel c-neon" data-theme="neon">
+        <div class="ne-top"><span>// HALO.CYBER</span><span class="js-date-en">----.--.-- · ---</span></div>
+        <div class="ne-center num-tab">
+          <div class="ne-hm js-hm">--:--</div>
+          <div class="ne-sub">SEC :<span class="js-ss">--</span> · <span class="js-focus-label">집중 25:00</span></div>
+        </div>
+        <div class="ne-foot"><span>Neon · 시안/마젠타</span><span>SWIPE ↑↓</span></div>
+      </section>
+
+      <!-- 14. STANDBY BOLD -->
+      <section class="clock-panel c-standby" data-theme="standby">
+        <div class="sb-top"><span class="js-date-kr">----.--.-- ---</span><span class="num-tab js-focus-label">집중 25:00</span></div>
+        <div class="sb-stack num-tab">
+          <div class="sb-hh js-hh">--</div>
+          <div class="sb-mm js-mm">--</div>
+        </div>
+        <div class="sb-foot"><span>StandBy · 볼드</span><span class="num-tab">SEC :<span class="js-ss">--</span></span></div>
+      </section>
+
+      <!-- 15. EDITORIAL SERIF -->
+      <section class="clock-panel c-editorial" data-theme="editorial">
+        <div class="ed-top"><span>THE HALO CHRONICLE</span><span>EDITION 2026</span></div>
+        <div class="ed-center num-tab">
+          <div class="ed-hm js-hm">--:--</div>
+          <div class="ed-date js-date-kr">----.--.-- ---</div>
+        </div>
+        <div class="ed-foot"><span>EDITORIAL · SERIF</span><span class="num-tab js-focus-label">집중 25:00</span></div>
+      </section>
+
+      <!-- 16. MATRIX TERMINAL -->
+      <section class="clock-panel c-terminal" data-theme="terminal">
+        <div class="tm-top"><span>root@halo:~$ clock --live</span><span class="js-date-en">----.--.-- · ---</span></div>
+        <div class="tm-center num-tab">
+          <div class="tm-prompt">&gt; SYSTEM_TIME_SYNC [OK]</div>
+          <div class="tm-hms js-hms">--:--:--</div>
+          <div class="tm-bar"><div class="tm-fill js-sec-bar" style="width:0%"></div></div>
+        </div>
+        <div class="tm-foot"><span>Terminal · 그린</span><span class="num-tab js-focus-label">집중 25:00</span></div>
+      </section>
+    </main>
+
+    <footer class="dock">
+      <div class="focus-group">
+        <span class="focus-badge num-tab" id="dock-timer">집중 25:00</span>
+        <button type="button" class="btn btn-primary" id="timer-toggle">시작</button>
+        <button type="button" class="btn" id="timer-reset">초기화</button>
+        <button type="button" class="btn" id="timer-mode">휴식 5분</button>
+      </div>
+      <div class="shortcuts">
+        <a class="btn" href="https://www.melon.com" target="_blank" rel="noopener noreferrer">멜론</a>
+        <a class="btn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a>
+      </div>
+    </footer>
   </div>
-  <div class="card glass" id="card">
-    <div class="label fade"><span id="lbl">ANALOG</span><i class="lock" id="lock" title="화면 꺼짐 방지"></i><span class="ver">v0.2.0</span></div>
-    <div class="view" id="analog">
-      <svg class="dial" viewBox="0 0 200 200" aria-label="아날로그 시계">
-        <circle class="facec" cx="100" cy="100" r="96" stroke="rgba(255,255,255,.8)" stroke-width="1.5"/>
-        <g id="ticks"></g>
-        <line id="h" class="hand" x1="100" y1="100" x2="100" y2="56" stroke-width="5" stroke-linecap="round"/>
-        <line id="m" class="hand" x1="100" y1="100" x2="100" y2="26" stroke-width="3" stroke-linecap="round"/>
-        <line id="s" class="sech" x1="100" y1="114" x2="100" y2="20" stroke-width="1.4" stroke-linecap="round"/>
-        <circle class="hub" cx="100" cy="100" r="3.5"/>
-      </svg>
-      <div class="date fade" id="adate"></div>
-    </div>
-    <div class="view" id="digital">
-      <div class="dwrap"><svg class="dring" viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="70"/><circle id="dr" cx="80" cy="80" r="70" stroke-dasharray="439.82" stroke-dashoffset="439.82"/></svg><div class="dtime" id="hm"></div></div>
-      <div class="date fade" id="ddate" style="margin-top:10px"></div>
-      <div class="secbar fade"><i id="sb"></i></div>
-      <div class="secnum fade" id="sn"></div>
-    </div>
-    <div class="view" id="focus">
-      <svg class="ring" viewBox="0 0 200 200" aria-label="집중 타이머">
-        <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="8"/>
-        <circle id="fr" class="sech" cx="100" cy="100" r="88" fill="none" stroke-width="8" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="553 553"/>
-        <text id="ft" x="100" y="108" text-anchor="middle" font-size="40" font-weight="200" style="fill:var(--ink);font-variant-numeric:tabular-nums">25:00</text>
-        <text id="fs" x="100" y="134" text-anchor="middle" font-size="11" style="fill:var(--ink2)">집중</text>
-      </svg>
-      <div class="fbtns fade"><button id="fGo">시작</button><button id="fRe">처음으로</button></div>
-    </div>
-  </div>
-  <div class="dock fade">
-    <a class="ico glass m" id="melon" href="https://www.melon.com/" target="_blank" rel="noopener" aria-label="멜론 열기" title="멜론"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></a>
-    <a class="ico glass y" id="youtube" href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="유튜브 열기" title="유튜브"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg></a>
-    <button class="ico glass f" id="fIco" aria-label="집중 타이머" title="집중 타이머"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg></button>
-  </div>
-</div>
-<script src="timer.js"></script>
-<script src="app.js"></script>
-</body></html>
+
+<script>
+(function () {
+  const THEMES = {
+    kakao:     { bg: '#FFFFFF', ink: '#000000', accent: '#FFE500', light: true,  label: '01 Kakao' },
+    deliveroo: { bg: '#FFFFFF', ink: '#003733', accent: '#00CCBC', light: true,  label: '02 Deliveroo' },
+    ably:      { bg: '#FFFFFF', ink: '#1F1F1F', accent: '#FF5160', light: true,  label: '03 ABLY' },
+    muji:      { bg: '#F5F2EA', ink: '#231F20', accent: '#6E5A3D', light: true,  label: '04 MUJI' },
+    kurly:     { bg: '#FFFFFF', ink: '#191919', accent: '#5F0080', light: true,  label: '05 Kurly' },
+    spotify:   { bg: '#000000', ink: '#FFFFFF', accent: '#1ED760', light: false, label: '06 Spotify' },
+    coinbase:  { bg: '#0A0B0D', ink: '#FFFFFF', accent: '#0052FF', light: false, label: '07 Coinbase' },
+    netflix:   { bg: '#141414', ink: '#FFFFFF', accent: '#E50914', light: false, label: '08 Netflix' },
+    strava:    { bg: '#101010', ink: '#FFFFFF', accent: '#FC5200', light: false, label: '09 Strava' },
+    x:         { bg: '#000000', ink: '#E7E9EA', accent: '#E7E9EA', light: false, label: '10 X' },
+    analog:    { bg: '#0C0E14', ink: '#F8FAFC', accent: '#F5C451', light: false, label: '11 Analog Classic' },
+    flip:      { bg: '#141414', ink: '#F5F5F4', accent: '#F59E0B', light: false, label: '12 Retro Flip' },
+    neon:      { bg: '#070812', ink: '#00F5D4', accent: '#00F5D4', light: false, label: '13 Neon Cyber' },
+    standby:   { bg: '#000000', ink: '#FFFFFF', accent: '#FF6B57', light: false, label: '14 StandBy Bold' },
+    editorial: { bg: '#FAF7F2', ink: '#181512', accent: '#7C6A54', light: true,  label: '15 Editorial Serif' },
+    terminal:  { bg: '#040B06', ink: '#4ADE80', accent: '#4ADE80', light: false, label: '16 Matrix Terminal' },
+  };
+  const THEME_IDS = Object.keys(THEMES);
+  let currentTheme = 'coinbase';
+
+  const DAYS_KR = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+  const DAYS_EN = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+  const pad = (n) => String(n).padStart(2, '0');
+
+  const selectEl = document.getElementById('theme-select');
+  const dotStrip = document.getElementById('dot-strip');
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+  }
+
+  // Build quick theme dots
+  Object.entries(THEMES).forEach(([id, info]) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 't-dot';
+    dot.dataset.themeDot = id;
+    dot.title = info.label;
+    dot.setAttribute('aria-label', info.label);
+    dot.style.background = id === 'x' ? '#16181C' : info.accent;
+    dot.addEventListener('click', () => applyTheme(id));
+    dotStrip.appendChild(dot);
+  });
+
+  function applyTheme(id, direction = 0) {
+    const info = THEMES[id] || THEMES.coinbase;
+    currentTheme = THEMES[id] ? id : 'coinbase';
+    document.documentElement.style.setProperty('--app-bg', info.bg);
+    document.documentElement.style.setProperty('--app-ink', info.ink);
+    document.documentElement.style.setProperty('--accent', info.accent);
+    document.body.classList.toggle('is-light', info.light);
+
+    THEME_IDS.forEach(k => document.body.classList.remove('theme-' + k));
+    document.body.classList.add('theme-' + currentTheme);
+
+    document.querySelectorAll('.clock-panel').forEach(p => {
+      const isTarget = p.dataset.theme === currentTheme;
+      p.classList.toggle('active', isTarget);
+      p.classList.remove('anim-up', 'anim-down');
+      if (isTarget && direction !== 0) {
+        void p.offsetWidth;
+        p.classList.add(direction > 0 ? 'anim-up' : 'anim-down');
+      }
+    });
+    document.querySelectorAll('.t-dot').forEach(d => {
+      d.classList.toggle('active', d.dataset.themeDot === currentTheme);
+    });
+    selectEl.value = currentTheme;
+    try { localStorage.setItem('halo_v2_theme', currentTheme); } catch (_) {}
+  }
+
+  function stepTheme(delta) {
+    const idx = THEME_IDS.indexOf(currentTheme);
+    const nextIdx = (idx + delta + THEME_IDS.length) % THEME_IDS.length;
+    const nextId = THEME_IDS[nextIdx];
+    applyTheme(nextId, delta);
+    showToast(`${nextIdx + 1} / ${THEME_IDS.length} · ${THEMES[nextId].label}`);
+  }
+
+  selectEl.addEventListener('change', (e) => applyTheme(e.target.value));
+
+  let initialTheme = 'coinbase';
+  try {
+    const saved = localStorage.getItem('halo_v2_theme');
+    if (saved && THEMES[saved]) initialTheme = saved;
+  } catch (_) {}
+  applyTheme(initialTheme);
+
+  // Live Clock
+  function updateClock() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const mo = pad(now.getMonth() + 1);
+    const d = pad(now.getDate());
+    const hh = pad(now.getHours());
+    const mm = pad(now.getMinutes());
+    const ss = pad(now.getSeconds());
+    const dayKr = DAYS_KR[now.getDay()];
+    const dayEn = DAYS_EN[now.getDay()];
+    const secPct = ((now.getSeconds() + now.getMilliseconds() / 1000) / 59) * 100;
+    const clampedPct = Math.min(100, Math.max(0, secPct));
+    const ringCircumference = 439.82;
+    const ringOffset = ringCircumference * (1 - clampedPct / 100);
+
+    document.querySelectorAll('.js-hh').forEach(el => el.textContent = hh);
+    document.querySelectorAll('.js-mm').forEach(el => el.textContent = mm);
+    document.querySelectorAll('.js-ss').forEach(el => el.textContent = ss);
+    document.querySelectorAll('.js-hm').forEach(el => el.textContent = `${hh}:${mm}`);
+    document.querySelectorAll('.js-hms').forEach(el => el.textContent = `${hh}:${mm}:${ss}`);
+    document.querySelectorAll('.js-hms-spaced').forEach(el => el.textContent = `${hh} : ${mm} : ${ss}`);
+    document.querySelectorAll('.js-ss-full').forEach(el => el.textContent = `00:${ss}`);
+    document.querySelectorAll('.js-date-kr').forEach(el => el.textContent = `${y}.${mo}.${d} ${dayKr}`);
+    document.querySelectorAll('.js-date-en').forEach(el => el.textContent = `${y}.${mo}.${d} · ${dayEn}`);
+    document.querySelectorAll('.js-date-short').forEach(el => el.textContent = `${mo}.${d} ${dayEn}`);
+    document.querySelectorAll('.js-sec-bar').forEach(el => el.style.width = `${clampedPct.toFixed(1)}%`);
+    document.querySelectorAll('.js-sec-ring').forEach(el => el.style.strokeDashoffset = ringOffset.toFixed(2));
+    document.querySelectorAll('.js-ampm').forEach(el => el.textContent = now.getHours() >= 12 ? 'PM' : 'AM');
+
+    const secDeg = (now.getSeconds() + now.getMilliseconds() / 1000) * 6;
+    const minDeg = (now.getMinutes() + now.getSeconds() / 60) * 6;
+    const hourDeg = ((now.getHours() % 12) + now.getMinutes() / 60) * 30;
+    document.querySelectorAll('.js-hand-h').forEach(el => el.setAttribute('transform', `rotate(${hourDeg.toFixed(2)} 100 100)`));
+    document.querySelectorAll('.js-hand-m').forEach(el => el.setAttribute('transform', `rotate(${minDeg.toFixed(2)} 100 100)`));
+    document.querySelectorAll('.js-hand-s').forEach(el => el.setAttribute('transform', `rotate(${secDeg.toFixed(2)} 100 100)`));
+  }
+  updateClock();
+  setInterval(updateClock, 250);
+
+  // 25/5 Focus Timer
+  let isFocus = true;
+  let remainingSec = 25 * 60;
+  let timerId = null;
+
+  const dockTimer = document.getElementById('dock-timer');
+  const toggleBtn = document.getElementById('timer-toggle');
+  const resetBtn = document.getElementById('timer-reset');
+  const modeBtn = document.getElementById('timer-mode');
+
+  function formatTimer(sec) {
+    return `${pad(Math.floor(sec / 60))}:${pad(sec % 60)}`;
+  }
+
+  function chime() {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = 660;
+      gain.gain.setValueAtTime(0.08, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.6);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.6);
+    } catch (_) {}
+  }
+
+  function renderTimer() {
+    const tStr = formatTimer(remainingSec);
+    const modeKr = isFocus ? '집중' : '휴식';
+    const modeEn = isFocus ? 'FOCUS' : 'BREAK';
+    dockTimer.textContent = `${modeKr} ${tStr}`;
+    toggleBtn.textContent = timerId ? '일시정지' : '시작';
+    modeBtn.textContent = isFocus ? '휴식 5분' : '집중 25분';
+
+    document.querySelectorAll('.js-focus-time').forEach(el => el.textContent = tStr);
+    document.querySelectorAll('.js-focus-mode-kr').forEach(el => el.textContent = `${modeKr} 모드`);
+    document.querySelectorAll('.js-focus-mode-en').forEach(el => el.textContent = modeEn);
+    document.querySelectorAll('.js-focus-label').forEach(el => {
+      el.textContent = el.classList.contains('nf-play') ? `▶ ${modeKr} ${tStr}` : `${modeKr} ${tStr}`;
+    });
+    document.querySelectorAll('.js-toggle-timer').forEach(el => el.textContent = timerId ? '❚❚' : '▶');
+  }
+
+  function toggleTimer() {
+    if (timerId) {
+      clearInterval(timerId);
+      timerId = null;
+    } else {
+      timerId = setInterval(() => {
+        if (remainingSec > 0) {
+          remainingSec -= 1;
+        } else {
+          chime();
+          isFocus = !isFocus;
+          remainingSec = (isFocus ? 25 : 5) * 60;
+          showToast(isFocus ? '집중 25분 시작!' : '휴식 5분 시작!');
+        }
+        renderTimer();
+      }, 1000);
+    }
+    renderTimer();
+  }
+
+  function resetTimer() {
+    clearInterval(timerId);
+    timerId = null;
+    remainingSec = (isFocus ? 25 : 5) * 60;
+    renderTimer();
+  }
+
+  function switchMode() {
+    clearInterval(timerId);
+    timerId = null;
+    isFocus = !isFocus;
+    remainingSec = (isFocus ? 25 : 5) * 60;
+    renderTimer();
+  }
+
+  toggleBtn.addEventListener('click', toggleTimer);
+  resetBtn.addEventListener('click', resetTimer);
+  modeBtn.addEventListener('click', switchMode);
+  document.querySelectorAll('.js-toggle-timer').forEach(btn => btn.addEventListener('click', toggleTimer));
+  renderTimer();
+
+  // Fullscreen (Enter + Button + ESC)
+  const fsEnterBtn = document.getElementById('fs-enter-btn');
+  const fsExitBtn = document.getElementById('fs-exit-btn');
+
+  function enterFullscreen() {
+    document.body.classList.add('is-fullscreen');
+    if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    }
+  }
+
+  function exitFullscreen() {
+    document.body.classList.remove('is-fullscreen');
+    if (document.fullscreenElement && document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    }
+  }
+
+  fsEnterBtn.addEventListener('click', enterFullscreen);
+  fsExitBtn.addEventListener('click', exitFullscreen);
+
+  document.addEventListener('keydown', (e) => {
+    const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+    if (e.key === 'Escape') {
+      exitFullscreen();
+    } else if (e.key === 'ArrowUp' && tag !== 'select') {
+      e.preventDefault();
+      stepTheme(-1);
+    } else if (e.key === 'ArrowDown' && tag !== 'select') {
+      e.preventDefault();
+      stepTheme(1);
+    } else if (e.key === 'Enter' && tag !== 'button' && tag !== 'a' && tag !== 'select') {
+      if (document.body.classList.contains('is-fullscreen')) {
+        exitFullscreen();
+      } else {
+        enterFullscreen();
+      }
+    }
+  });
+
+  // Vertical swipe (touch + mouse drag) + mouse wheel theme switching
+  let dragActive = false;
+  let dragStartX = 0;
+  let dragStartY = 0;
+  let lastSwipeAt = 0;
+
+  function isInteractive(target) {
+    return Boolean(target && target.closest && target.closest('button, a, select, input'));
+  }
+
+  function triggerSwipe(dx, dy) {
+    const nowMs = Date.now();
+    if (nowMs - lastSwipeAt < 220) return;
+    if (Math.abs(dy) >= 36 && Math.abs(dy) > Math.abs(dx) * 1.1) {
+      lastSwipeAt = nowMs;
+      // 위로 올리면 다음 시계(+1), 아래로 내리면 이전 시계(-1)
+      stepTheme(dy < 0 ? 1 : -1);
+    }
+  }
+
+  document.addEventListener('pointerdown', (e) => {
+    if (isInteractive(e.target)) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    dragActive = true;
+    dragStartX = e.clientX;
+    dragStartY = e.clientY;
+  });
+
+  document.addEventListener('pointerup', (e) => {
+    if (!dragActive) return;
+    dragActive = false;
+    triggerSwipe(e.clientX - dragStartX, e.clientY - dragStartY);
+  });
+
+  document.addEventListener('pointercancel', () => { dragActive = false; });
+
+  // 모바일 크롬에서 아래로 당길 때 새로고침 가로채기 방지
+  document.addEventListener('touchmove', (e) => {
+    if (!isInteractive(e.target)) e.preventDefault();
+  }, { passive: false });
+
+  let wheelLockUntil = 0;
+  document.addEventListener('wheel', (e) => {
+    const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+    if (tag === 'select') return;
+    const nowMs = Date.now();
+    if (nowMs < wheelLockUntil || Math.abs(e.deltaY) < 12) return;
+    wheelLockUntil = nowMs + 240;
+    stepTheme(e.deltaY > 0 ? 1 : -1);
+  }, { passive: true });
+
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement) {
+      document.body.classList.remove('is-fullscreen');
+    }
+  });
+  if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(() => {}); }
+})();
+</script>
+</body>
+</html>
