@@ -729,6 +729,22 @@
     .c-editorial .ed-hm { font-size: clamp(50px, 15vw, 80px); }
     .c-terminal .tm-hms { font-size: clamp(30px, 9.5vw, 52px); }
   }
+
+  /* Responsive landscape phone (low height) */
+  @media (max-height: 500px) and (orientation: landscape) {
+    .app { padding: 8px 14px; gap: 6px; }
+    .clock-panel { max-height: 100%; padding: 12px 22px !important; }
+    .c-coinbase .cb-main { margin: 4px 0; gap: 28px; }
+    .c-coinbase .cb-ring-wrap { width: min(38vh, 148px); height: min(38vh, 148px); }
+    .c-coinbase .cb-hm { font-size: clamp(22px, 7vh, 34px); }
+    .c-coinbase .cb-ss-sub { font-size: 12px; margin-top: 2px; }
+    .c-coinbase .cb-side { gap: 6px; }
+    .c-coinbase .cb-foot { padding-top: 6px; }
+    body.is-fullscreen .c-coinbase .cb-ring-wrap { width: min(62vh, 220px); height: min(62vh, 220px); }
+    body.is-fullscreen .c-coinbase .cb-hm { font-size: clamp(32px, 11vh, 54px); }
+    .c-standby .sb-stack { flex-direction: row; gap: 16px; }
+    .c-standby .sb-hh, .c-standby .sb-mm { font-size: clamp(64px, 34vh, 132px); }
+  }
 </style>
 <link rel="manifest" href="manifest.webmanifest?v=11">
 <link rel="icon" href="icon-192.png">
@@ -1302,7 +1318,7 @@
     const x = e.touches[0].clientX;
     const y = e.touches[0].clientY;
     const nowMs = Date.now();
-    if (stageWrap && stageWrap.contains(e.target) && nowMs - lastTapAt <= 350 && Math.hypot(x - lastTapX, y - lastTapY) <= 56) {
+    if (nowMs - lastTapAt <= 450 && Math.hypot(x - lastTapX, y - lastTapY) <= 84) {
       lastTapAt = 0;
       tActive = false;
       toggleFullscreen();
@@ -1330,7 +1346,7 @@
       triggerSwipe(dx, dy);
       return;
     }
-    if (e && e.type === 'touchend' && Math.hypot(dx, dy) <= 22 && stageWrap && stageWrap.contains(e.target)) {
+    if (e && e.type === 'touchend' && Math.hypot(dx, dy) <= 28) {
       lastTapAt = Date.now();
       lastTapX = tLastX;
       lastTapY = tLastY;
@@ -1364,11 +1380,7 @@
     stepTheme(e.deltaY > 0 ? 1 : -1);
   }, { passive: true });
 
-  document.addEventListener('fullscreenchange', () => {
-    if (!document.fullscreenElement) {
-      document.body.classList.remove('is-fullscreen');
-    }
-  });
+  // fullscreenchange가 PWA 환경에서 is-fullscreen을 의도치 않게 끄지 않도록 제거하지 않음
   if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(() => {}); }
 })();
 </script>
