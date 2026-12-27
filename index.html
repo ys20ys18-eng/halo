@@ -32,11 +32,14 @@
     padding: 0;
     height: 100%;
     width: 100%;
+    position: fixed;
+    inset: 0;
     font-family: var(--font-sans);
     background: var(--app-bg);
     color: var(--app-ink);
     overflow: hidden;
     overscroll-behavior: none;
+    overscroll-behavior-y: none;
     touch-action: none;
     transition: background-color 0.28s ease, color 0.28s ease;
     -webkit-font-smoothing: antialiased;
@@ -1207,46 +1210,61 @@
     }
   });
 
-  // Vertical swipe (touch + mouse drag) + mouse wheel theme switching
-  let dragActive = false;
-  let dragStartX = 0;
-  let dragStartY = 0;
+  // Vertical swipe (mobile touch + PC mouse drag) + mouse wheel theme switching
   let lastSwipeAt = 0;
-
   function isInteractive(target) {
     return Boolean(target && target.closest && target.closest('button, a, select, input'));
   }
 
   function triggerSwipe(dx, dy) {
     const nowMs = Date.now();
-    if (nowMs - lastSwipeAt < 220) return;
-    if (Math.abs(dy) >= 36 && Math.abs(dy) > Math.abs(dx) * 1.1) {
+    if (nowMs - lastSwipeAt < 240) return;
+    if (Math.abs(dy) >= 30 && Math.abs(dy) > Math.abs(dx) * 0.9) {
       lastSwipeAt = nowMs;
       // 위로 올리면 다음 시계(+1), 아래로 내리면 이전 시계(-1)
       stepTheme(dy < 0 ? 1 : -1);
     }
   }
 
-  document.addEventListener('pointerdown', (e) => {
-    if (isInteractive(e.target)) return;
-    if (e.pointerType === 'mouse' && e.button !== 0) return;
-    dragActive = true;
-    dragStartX = e.clientX;
-    dragStartY = e.clientY;
-  });
+  // 모바일 터치: touchstart -> touchmove(좌표 추적 + 새로고침 방지) -> touchend/touchcancel
+  let tActive = false;
+  let tStartX = 0, tStartY = 0, tLastX = 0, tLastY = 0;
+  document.addEventListener('touchstart', (e) => {
+    if (!e.touches || e.touches.length !== 1 || isInteractive(e.target)) return;
+    tActive = true;
+    tStartX = tLastX = e.touches[0].clientX;
+    tStartY = tLastY = e.touches[0].clientY;
+  }, { passive: true });
 
-  document.addEventListener('pointerup', (e) => {
-    if (!dragActive) return;
-    dragActive = false;
-    triggerSwipe(e.clientX - dragStartX, e.clientY - dragStartY);
-  });
-
-  document.addEventListener('pointercancel', () => { dragActive = false; });
-
-  // 모바일 크롬에서 아래로 당길 때 새로고침 가로채기 방지
   document.addEventListener('touchmove', (e) => {
-    if (!isInteractive(e.target)) e.preventDefault();
+    if (!tActive || !e.touches || e.touches.length !== 1) return;
+    tLastX = e.touches[0].clientX;
+    tLastY = e.touches[0].clientY;
+    e.preventDefault();
   }, { passive: false });
+
+  function finishTouch() {
+    if (!tActive) return;
+    tActive = false;
+    triggerSwipe(tLastX - tStartX, tLastY - tStartY);
+  }
+  document.addEventListener('touchend', finishTouch, { passive: true });
+  document.addEventListener('touchcancel', finishTouch, { passive: true });
+
+  // PC 마우스 위·아래 드래그
+  let mActive = false;
+  let mStartX = 0, mStartY = 0;
+  document.addEventListener('mousedown', (e) => {
+    if (e.button !== 0 || isInteractive(e.target)) return;
+    mActive = true;
+    mStartX = e.clientX;
+    mStartY = e.clientY;
+  });
+  document.addEventListener('mouseup', (e) => {
+    if (!mActive) return;
+    mActive = false;
+    triggerSwipe(e.clientX - mStartX, e.clientY - mStartY);
+  });
 
   let wheelLockUntil = 0;
   document.addEventListener('wheel', (e) => {
