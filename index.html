@@ -1385,7 +1385,7 @@
     stepTheme(e.deltaY > 0 ? 1 : -1);
   }, { passive: true });
 
-  // Screen Wake Lock (화면 꺼짐 방지: 휴대폰·PC HTTPS 환경 자동 유지 + 토글)
+  // Dual Screen Keep-Awake (Wake Lock API + 무음 MP4 NoSleep + 20초 자동 재유지)
   function initKeepAwake() {
     const wakeBtn = document.getElementById('wake-toggle');
     let keepAwake = true;
@@ -1393,51 +1393,104 @@
       const saved = localStorage.getItem('halo_v2_keep_awake');
       if (saved === '0') keepAwake = false;
     } catch (_) {}
+
     let wakeLock = null;
+    let videoPlaying = false;
+
+    const noSleepVideo = document.createElement('video');
+    noSleepVideo.setAttribute('playsinline', '');
+    noSleepVideo.setAttribute('webkit-playsinline', '');
+    noSleepVideo.setAttribute('muted', '');
+    noSleepVideo.setAttribute('loop', '');
+    noSleepVideo.muted = true;
+    noSleepVideo.loop = true;
+    noSleepVideo.playsInline = true;
+    noSleepVideo.style.cssText = 'position:fixed;bottom:0;left:0;width:1px;height:1px;opacity:0.01;pointer-events:none;';
+    noSleepVideo.src = 'data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAAMrbW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAAB9AAAQAAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAlV0cmFrAAAAXHRraGQAAAADAAAAAAAAAAAAAAABAAAAAAAAB9AAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAABAAAAAQAAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAAAfQAAAAAAABAAAAAAHNbWRpYQAAACBtZGhkAAAAAAAAAAAAAAAAAABAAAAAgABVxAAAAAAALWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABWaWRlb0hhbmRsZXIAAAABeG1pbmYAAAAUdm1oZAAAAAEAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAAThzdGJsAAAAuHN0c2QAAAAAAAAAAQAAAKhhdmMxAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAABAAEABIAAAASAAAAAAAAAABFUxhdmM2Mi4yOC4xMDIgbGlieDI2NAAAAAAAAAAAAAAAGP//AAAALmF2Y0MBQsAe/+EAFmdCwB7ZHsBEAAADAAQAAAMACDxYuSABAAVoy4PLIAAAABBwYXNwAAAAAQAAAAEAAAAUYnRydAAAAAAAAApAAAAAAAAAABhzdHRzAAAAAAAAAAEAAAACAABAAAAAABRzdHNzAAAAAAAAAAEAAAABAAAAHHN0c2MAAAAAAAAAAQAAAAEAAAACAAAAAQAAABxzdHN6AAAAAAAAAAAAAAACAAAChgAAAAoAAAAUc3RjbwAAAAAAAAABAAADWwAAAGJ1ZHRhAAAAWm1ldGEAAAAAAAAAIWhkbHIAAAAAAAAAAG1kaXJhcHBsAAAAAAAAAAAAAAAALWlsc3QAAAAlqXRvbwAAAB1kYXRhAAAAAQAAAABMYXZmNjIuMTIuMTAyAAAACGZyZWUAAAKYbWRhdAAAAnAGBf//bNxF6b3m2Ui3lizYINkj7u94MjY0IC0gY29yZSAxNjQgcjMwOTUgYmFlZTQwMCAtIEguMjY0L01QRUctNCBBVkMgY29kZWMgLSBDb3B5bGVmdCAyMDAzLTIwMjIgLSBodHRwOi8vd3d3LnZpZGVvbGFuLm9yZy94MjY0Lmh0bWwgLSBvcHRpb25zOiBjYWJhYz0wIHJlZj0zIGRlYmxvY2s9MTowOjAgYW5hbHlzZT0weDE6MHgxMTEgbWU9aGV4IHN1Ym1lPTcgcHN5PTEgcHN5X3JkPTEuMDA6MC4wMCBtaXhlZF9yZWY9MSBtZV9yYW5nZT0xNiBjaHJvbWFfbWU9MSB0cmVsbGlzPTEgOHg4ZGN0PTAgY3FtPTAgZGVhZHpvbmU9MjEsMTEgZmFzdF9wc2tpcD0xIGNocm9tYV9xcF9vZmZzZXQ9LTIgdGhyZWFkcz0xIGxvb2thaGVhZF90aHJlYWRzPTEgc2xpY2VkX3RocmVhZHM9MCBucj0wIGRlY2ltYXRlPTEgaW50ZXJsYWNlZD0wIGJsdXJheV9jb21wYXQ9MCBjb25zdHJhaW5lZF9pbnRyYT0wIGJmcmFtZXM9MCB3ZWlnaHRwPTAga2V5aW50PTI1MCBrZXlpbnRfbWluPTEgc2NlbmVjdXQ9NDAgaW50cmFfcmVmcmVzaD0wIHJjX2xvb2thaGVhZD00MCByYz1jcmYgbWJ0cmVlPTEgY3JmPTIzLjAgcWNvbXA9MC42MCBxcG1pbj0wIHFwbWF4PTY5IHFwc3RlcD00IGlwX3JhdGlvPTEuNDAgYXE9MToxLjAwAIAAAAAOZYiEBb///w9FAAFPf4AAAAAGQZo4CvqA';
+    document.body.appendChild(noSleepVideo);
+
+    function isActive() {
+      return Boolean((wakeLock && !wakeLock.released) || (videoPlaying && !noSleepVideo.paused));
+    }
 
     function renderWakeBtn() {
       if (!wakeBtn) return;
-      wakeBtn.textContent = keepAwake ? '화면 유지 ON' : '화면 유지 OFF';
+      if (!keepAwake) {
+        wakeBtn.textContent = '화면 유지 OFF';
+      } else if (isActive()) {
+        wakeBtn.textContent = '화면 유지 ●';
+      } else {
+        wakeBtn.textContent = '화면 유지 (터치)';
+      }
       wakeBtn.setAttribute('aria-pressed', String(keepAwake));
     }
 
-    async function acquireWakeLock() {
-      if (!keepAwake || !('wakeLock' in navigator) || document.visibilityState !== 'visible') return;
+    async function engageAll() {
+      if (!keepAwake || document.visibilityState !== 'visible') {
+        renderWakeBtn();
+        return;
+      }
+      if ('wakeLock' in navigator) {
+        try {
+          if (!wakeLock || wakeLock.released) {
+            wakeLock = await navigator.wakeLock.request('screen');
+            wakeLock.addEventListener('release', () => {
+              wakeLock = null;
+              renderWakeBtn();
+            });
+          }
+        } catch (_) {}
+      }
       try {
-        if (wakeLock && !wakeLock.released) return;
-        wakeLock = await navigator.wakeLock.request('screen');
-        wakeLock.addEventListener('release', () => { wakeLock = null; });
-      } catch (_) {}
+        if (noSleepVideo.paused) {
+          await noSleepVideo.play();
+        }
+        videoPlaying = !noSleepVideo.paused;
+      } catch (_) {
+        videoPlaying = false;
+      }
+      renderWakeBtn();
     }
 
-    async function releaseWakeLock() {
-      if (!wakeLock) return;
-      try { await wakeLock.release(); } catch (_) {}
-      wakeLock = null;
+    async function releaseAll() {
+      if (wakeLock) {
+        try { await wakeLock.release(); } catch (_) {}
+        wakeLock = null;
+      }
+      try { noSleepVideo.pause(); } catch (_) {}
+      videoPlaying = false;
+      renderWakeBtn();
     }
 
     if (wakeBtn) {
       wakeBtn.addEventListener('click', () => {
+        if (keepAwake && !isActive()) {
+          engageAll().then(() => {
+            if (isActive()) showToast('화면 꺼짐 방지 활성화됨 ●');
+          });
+          return;
+        }
         keepAwake = !keepAwake;
         try { localStorage.setItem('halo_v2_keep_awake', keepAwake ? '1' : '0'); } catch (_) {}
-        renderWakeBtn();
         if (keepAwake) {
-          acquireWakeLock();
-          showToast('화면 꺼짐 방지 ON');
+          engageAll().then(() => showToast(isActive() ? '화면 꺼짐 방지 ON ●' : '화면을 한 번 터치해 주세요'));
         } else {
-          releaseWakeLock();
-          showToast('화면 꺼짐 방지 OFF');
+          releaseAll().then(() => showToast('화면 꺼짐 방지 OFF'));
         }
       });
     }
 
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') acquireWakeLock();
+      if (document.visibilityState === 'visible') engageAll();
     });
-    window.addEventListener('pointerdown', acquireWakeLock, { passive: true });
-    window.addEventListener('touchstart', acquireWakeLock, { passive: true });
+    window.addEventListener('pointerdown', engageAll, { passive: true });
+    window.addEventListener('touchstart', engageAll, { passive: true });
+    setInterval(() => {
+      if (keepAwake && document.visibilityState === 'visible' && !isActive()) engageAll();
+    }, 20000);
+
     renderWakeBtn();
-    acquireWakeLock();
+    engageAll();
   }
   initKeepAwake();
 
