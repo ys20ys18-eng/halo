@@ -1011,6 +1011,7 @@
         <button type="button" class="btn btn-primary" id="timer-toggle">시작</button>
         <button type="button" class="btn" id="timer-reset">초기화</button>
         <button type="button" class="btn" id="timer-mode">휴식 5분</button>
+        <button type="button" class="btn" id="wake-toggle" title="화면 꺼짐 방지 켜기/끄기">화면 유지 ON</button>
       </div>
       <div class="shortcuts">
         <a class="btn" href="https://www.melon.com" target="_blank" rel="noopener noreferrer">멜론</a>
@@ -1383,6 +1384,62 @@
     wheelLockUntil = nowMs + 240;
     stepTheme(e.deltaY > 0 ? 1 : -1);
   }, { passive: true });
+
+  // Screen Wake Lock (화면 꺼짐 방지: 휴대폰·PC HTTPS 환경 자동 유지 + 토글)
+  function initKeepAwake() {
+    const wakeBtn = document.getElementById('wake-toggle');
+    let keepAwake = true;
+    try {
+      const saved = localStorage.getItem('halo_v2_keep_awake');
+      if (saved === '0') keepAwake = false;
+    } catch (_) {}
+    let wakeLock = null;
+
+    function renderWakeBtn() {
+      if (!wakeBtn) return;
+      wakeBtn.textContent = keepAwake ? '화면 유지 ON' : '화면 유지 OFF';
+      wakeBtn.setAttribute('aria-pressed', String(keepAwake));
+    }
+
+    async function acquireWakeLock() {
+      if (!keepAwake || !('wakeLock' in navigator) || document.visibilityState !== 'visible') return;
+      try {
+        if (wakeLock && !wakeLock.released) return;
+        wakeLock = await navigator.wakeLock.request('screen');
+        wakeLock.addEventListener('release', () => { wakeLock = null; });
+      } catch (_) {}
+    }
+
+    async function releaseWakeLock() {
+      if (!wakeLock) return;
+      try { await wakeLock.release(); } catch (_) {}
+      wakeLock = null;
+    }
+
+    if (wakeBtn) {
+      wakeBtn.addEventListener('click', () => {
+        keepAwake = !keepAwake;
+        try { localStorage.setItem('halo_v2_keep_awake', keepAwake ? '1' : '0'); } catch (_) {}
+        renderWakeBtn();
+        if (keepAwake) {
+          acquireWakeLock();
+          showToast('화면 꺼짐 방지 ON');
+        } else {
+          releaseWakeLock();
+          showToast('화면 꺼짐 방지 OFF');
+        }
+      });
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') acquireWakeLock();
+    });
+    window.addEventListener('pointerdown', acquireWakeLock, { passive: true });
+    window.addEventListener('touchstart', acquireWakeLock, { passive: true });
+    renderWakeBtn();
+    acquireWakeLock();
+  }
+  initKeepAwake();
 
   // fullscreenchange가 PWA 환경에서 is-fullscreen을 의도치 않게 끄지 않도록 제거하지 않음
   if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(() => {}); }
